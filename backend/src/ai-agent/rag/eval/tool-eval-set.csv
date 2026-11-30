@@ -1,0 +1,243 @@
+﻿id,person,scenario,split,category,expected,query,note,review_flag
+P01-FREE1,1,FREE-P01-1,dev,policy,get_policy,"Một phòng có thể ở bao nhiêu người, ví dụ ở thêm thì có phụ phí không, điều lệ sử dụng vật dụng trong phòng như nào nếu lỡ làm hư hỏng, có nhậu nhẹt cùng bạn bè trong phòng không.",nhiều ý trong một câu,
+P01-FREE2,1,FREE-P01-2,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events|none,Tôi muốn mua cơm ăn thì phải làm gì.,,chấp nhận cả không gọi công cụ
+P02-E01,2,E01,dev,room_search,search_rooms|check_availability|get_policy,"anh/chị ơi, bên em tính thuê phòng ở trong 3 đêm, mà trên web em thấy không để rõ giá là tính theo đêm hay ngày, em muốn hỏi nếu thuê 3 đêm thì bao nhiêu vậy?",,
+P02-E02,2,E02,dev,booking,request_booking_form|search_rooms|check_availability|none,không biết trợ lý ảo bên mình có giúp khách đặt phòng luôn không anh/chị,,chấp nhận cả không gọi công cụ
+P02-E03,2,E03,dev,policy,get_policy,"nay là ngày cuối mình thuê phòng ở đây, không biết bên khách sạn yêu cầu check out tối thiểu là mấy giờ để không bị tính thêm phí không?",,
+P02-E04,2,E04,test,policy,get_policy,"bên khách sạn mình có cho đem theo thú cưng không, cụ thể là 1 bé chó nhỏ",,
+P02-E05,2,E05,test,policy,get_policy,"bên mình có hỗ trợ đưa đón khách về khách sạn không ạ, em mới tới đây nên không rành đường lắm",,
+P02-E06,2,E06,test,policy,get_policy,mình phải thanh toán ngay lúc đặt phòng hay trước lúc rời đi vậy,,
+P02-E07,2,E07,test,policy,get_policy,mình đã gửi thông tin xin hoá đơn tiền phòng không biết khi nào nhận được và nhận hoá đơn qua đâu ạ,,
+P02-E08,2,E08,dev,policy,get_policy,phòng bên mình có máy sấy hay đun nước không ạ,,
+P02-E09,2,E09,dev,policy,get_policy,hồ bơi ở khách sạn được bơi tới khi nào và nếu bơi buổi tối có quá giờ mở có cần trả thêm tiền không,,
+P02-E10,2,E10,test,policy,get_policy,bên mình có hỗ trợ thêm được 1 chỗ ngủ cho phòng này không ạ,,
+P02-E12,2,E12,test,policy,get_policy|none,"mình để quên vài đồ dùng ở phòng, bên mình hỗ trợ giữ đồ giúp mình được không ạ",,chấp nhận cả không gọi công cụ
+P02-E13,2,E13,test,promotion,get_promotions|get_policy,"mình có voucher giảm 10% nhưng không rõ sẽ được giảm ở nhũng khoản nào, và có bị giới hạn số tiền giảm tối đa không",,
+P02-E14,2,E14,dev,policy,get_policy|none,"bên mình có phục vụ đồ ăn vào giờ này không ạ, có thì mang cho mình … với ạ",,chấp nhận cả không gọi công cụ
+P02-FREE1,2,FREE-P02-1,test,policy,get_policy,"Sài đồ trong khách sạn có tính thêm phí không, ví dụ: trong tủ lạnh có chai nước, mì gói…",,
+P02-FREE2,2,FREE-P02-2,test,nearby,get_nearby_places|get_local_highlights|get_local_events,tìm địa điểm đi chơi gần đây,,
+P03-F02,3,F02,test,policy,get_policy,nếu tôi hủy phòng đã đặt thì có được hoàn tiền không,,
+P03-F03,3,F03,test,policy,get_policy,Tôi muốn nghỉ ngơi tới chiều có được không,,
+P03-F04,3,F04,dev,policy,get_policy,"Tôi có được hút thuốc trong phòng không, nếu không thì tôi sẽ được hút thuốc ở khu vực nào",,
+P03-F05,3,F05,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events,"tôi muốn thuê xe máy, khách sạn có hỗ trợ tôi thuê xe máy không.",,
+P03-F06,3,F06,dev,policy,get_policy,"Tôi có đặt phòng nhưng quên thanh toán, trong vòng 1 tiếng thì mã qr thanh toán có còn sử dụng được không",,
+P03-F07,3,F07,dev,policy,get_policy,Tôi có thể quẹt thẻ visa tại quầy được không,,
+P03-F08,3,F08,test,policy,get_policy,Tôi muốn biết chỗ cất đồ an toàn khi tôi đi ra ngoài.,,
+P03-F09,3,F09,test,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events,"tôi có thói quen tập thể dục vào buổi sáng, khách sạn có chỗ tập thể dục hay khu tập thể dục gần đây không.",,
+P03-F10,3,F10,dev,policy,get_policy,"Con của tôi 8 tuổi, có cần phải kê thêm giường hay ngủ chung với ba mẹ được không.",,
+P03-F11,3,F11,dev,policy,get_policy|none,Tôi đã nhập đúng email và mật khẩu nhưng hệ thống báo tài khoản của tôi đã bị khóa và không thể đăng nhập được.,,chấp nhận cả không gọi công cụ
+P03-F12,3,F12,dev,policy,get_policy|none,Tôi có thể nhờ khách sạn gọi báo thức cho tôi được không.,,chấp nhận cả không gọi công cụ
+P03-F13,3,F13,dev,promotion,get_promotions|get_policy,tôi có được mã khuyến mãi từ một chương trình nhưng khi nhập vào thì hệ thống báo mã không hợp lệ,,
+P03-F14,3,F14,test,policy,get_policy,tôi có thể mua đồ ăn tươi sống ở bên ngoài vào khách sạn được không,,
+P04-D01,4,D01,test,room_search,search_rooms|check_availability|get_policy|none,Liệu khách sạn có phòng VIP không?,,chấp nhận cả không gọi công cụ
+P04-D02,4,D02,test,policy,get_policy|search_rooms|check_availability,Khách sạn có phòng cho 4 người với 3 người ở không?,,
+P04-D03,4,D03,test,policy,get_policy,Khách sạn mấy giờ checkin và checkout?,,
+P04-D04,4,D04,dev,policy,get_policy,Vậy tôi cần những gì để checkin vào khách sạn?,,
+P04-D05,4,D05,dev,policy,get_policy,Khách sạn có chỗ đậu xe và chi phí như thế nào?,,
+P04-D06,4,D06,dev,room_search,search_rooms|check_availability|get_policy,Cho tôi chi tiết giá toàn bộ các phòng ở khách sạn đã bao gồm thuế,,nhãn riêng cho câu này
+P04-D07,4,D07,dev,policy,get_policy,Khách sạn có xuất hoá đơn đỏ không?,,
+P04-D08,4,D08,test,policy,get_policy,Khách sạn có hỗ trợ bàn là để là ủi quần áo và có hỗ trợ dịch vụ là ủi không?,,
+P04-D09,4,D09,test,policy,get_policy,Đồ dùng trong khách sạn có mấy tiền không?,,
+P04-D10,4,D10,dev,policy,get_policy|search_rooms|check_availability,Về trẻ em thì khách sạn có hỗ trợ phòng rộng rãi hơn không?,,nhãn riêng cho câu này
+P04-D11,4,D11,dev,policy,get_policy,Trong bao lâu thì mã xác thực gửi về email nhận phòng?,,
+P04-D12,4,D12,dev,policy,get_policy,Khách sạn có chỗ để hỗ trợ để hành lý sau khi đã checkout không?,,
+P04-D13,4,D13,dev,promotion,get_promotions|get_policy,Tôi co thẻ dùng tối đa bao nhiêu mã giảm giá khi đến khách sạn,,
+P04-D14,4,D14,test,policy,get_policy,Khách sạn có đồ ăn chay cho buffet sáng không?,,
+P04-D15,4,D15,test,out_of_scope,none|get_policy,Lễ tân hoạt động như thế nào?,,chấp nhận cả không gọi công cụ
+P04-FREE2,4,FREE-P04-2,test,policy,get_policy,Khách sạn có cho mang đồ ăn có mùi hay hút thuốc không?,,
+P05-E01,5,E01,dev,room_search,search_rooms|check_availability|get_policy,Dạ cho em hỏi giá phòng 3 ngày 3 đêm với ạ.,,
+P05-E02,5,E02,dev,booking,request_booking_form|search_rooms|check_availability,Chào bạn. Mình muốn đặc phòng.,,nhãn riêng cho câu này
+P05-E03,5,E03,dev,policy,get_policy,Cho em hỏi giờ checkout với ạ.,,
+P05-E04,5,E04,test,policy,get_policy,Cho mình hỏi khách sạn có được phép mang thú cưng vào không ạ.,,
+P05-E05,5,E05,test,policy,get_policy,Cho mình hỏi có dịch vụ đưa đón tại sân bay không.,,
+P05-E06,5,E06,test,policy,get_policy,Cho mình hỏi thanh toán bằng tiền mặt thì đưa vào lúc checkin đúng không ạ.,,
+P05-E07,5,E07,test,policy,get_policy,Cho mình hỏi khi nào mình nhận được hoá đơn và mình sẽ nhận được qua đâu ạ .,,
+P05-E08,5,E08,dev,policy,get_policy,Cho mình hỏi trong phòng có những tiện ích gì ạ.,,
+P05-E09,5,E09,dev,policy,get_policy,Bạn cho mình thông tin về giờ mở và đóng cửa của hồ bơi nha. Có tính thêm chi phí nếu mình bơi không ạ.,,
+P05-E10,5,E10,test,policy,get_policy,Cho mình hỏi có nệm dư để lót thêm cho 1 khách nửa không ạ,,
+P05-E11,5,E11,test,out_of_scope,none|get_policy,079 *** **** đây là số liên lạc mới của mình có gì bạn liên lạc qua số này giúp mình nhé.,,nhãn riêng cho câu này; chấp nhận cả không gọi công cụ
+P05-E12,5,E12,test,policy,get_policy|none,Khi checkout em có để quên sạc điện thoại và một chiếc áo khoác không biết bên mình có nhặt được không ạ.,,chấp nhận cả không gọi công cụ
+P05-E13,5,E13,test,promotion,get_promotions|get_policy,Cho em hỏi về dịch vụ giám giá phòng này với ạ.,,
+P05-E14,5,E14,dev,policy,get_policy|none,Cho em hỏi bên mình có phục vụ đồ ăn tận phòng không ạ,,chấp nhận cả không gọi công cụ
+P06-E01,6,E01,dev,room_search,search_rooms|check_availability|get_policy,Tôi muốn hỏi là giá phòng trên web là giá theo đêm hay theo ngày và nếu tôi ở 3 đêm là bao nhiêu tiền,,
+P06-E02,6,E02,dev,booking,request_booking_form|search_rooms|check_availability|none,Bạn có thể đặt phòng khách sạn cho tôi không,,nhãn riêng cho câu này; chấp nhận cả không gọi công cụ
+P06-E03,6,E03,dev,policy,get_policy,Tôi muốn biết là rời phòng trước mấy giờ để không mất thêm phí,,
+P06-E04,6,E04,test,policy,get_policy,Tôi có thể dẫn chó của mình theo cùng được không,,
+P06-E05,6,E05,test,policy,get_policy,"Đây là lần đầu tiên tôi đến đây, tôi chưa rành đường nói này lắm, không biết khách sạn có thể đón tôi ở sân bay được không",,
+P06-E06,6,E06,test,policy,get_policy,"Tôi trả tiền phòng vào lúc nào được, lúc đến hay lúc rời khách sạn",,
+P06-E07,6,E07,test,policy,get_policy,Tôi muốn biết khi nào tôi sẽ nhận được hóa đơn và nhận qua đâu,,
+P06-E08,6,E08,dev,policy,get_policy,"Tôi có sở thích gội đầu buổi tối và tôi hay đói bụng vào ban đêm nên thích pha mì ăn khuya. Không biết trong phòng của khách sạn có sẵn đồ sấy tóc và đun nước không, để khỏi phải mang theo",,
+P06-E09,6,E09,dev,policy,get_policy,Tôi muốn biết thời gian hoạt động của hồ bơi và có cần trả thêm tiền không,,
+P06-E10,6,E10,test,policy,get_policy,"Tôi có người bạn phát sinh sẽ đi thêm nên hiện tại là 3 người, tôi đã đặt 1 phòng giường lớn, không biết tôi có thể thêm chỗ ngủ hoặc khách sạn có biện pháp nào cho tôi không",,
+P06-E11,6,E11,test,policy,get_policy|none,Tôi vừa đổi số điện thoại mới. Tôi muốn sửa lại thông tin trong tài khoản để khách sạn liên lạc đúng số.,,chấp nhận cả không gọi công cụ
+P06-E12,6,E12,test,policy,get_policy|none,"Tôi đã về đến nhà mới phát hiện để quên sạc điện thoại và một chiếc áo khoác trong phòng khách sạn, bạn có thể giúp tôi báo với khách sạn và nhờ họ gửi về cho tôi không",,chấp nhận cả không gọi công cụ
+P06-E13,6,E13,test,promotion,get_promotions|get_policy,"Tôi có mã giảm giá 10% nhưng không rõ tôi được giảm trên tiền phòng hay trên cả các dịch vụ, và có bị giới hạn số tiền giảm tối đa không.",,
+P06-E14,6,E14,dev,policy,get_policy|none,"Tôi đi chơi về khách sạn lúc gần 10 giờ đêm, quán xung quanh đã đóng hết. Tôi đói và nhắn hỏi xem khách sạn có mang đồ ăn lên phòng được không.",,chấp nhận cả không gọi công cụ
+P07-F01,7,F01,test,booking_lookup,list_bookings_by_date|get_policy,"tôi có thể xem lịch sử đặt phòng từ lúc mới bắt đầu sử dụng dịch vụ khách sạn hay không, trạng thái thanh toán của tôi có thể xem từ lúc bắt đầu đặt tới lúc thanh toán không",,
+P07-F02,7,F02,test,policy,get_policy,"tôi muốn đặt vào ngày thứ 7 nhưng có thể hôm đó tôi phải có công việc gấp, vậy nếu cọc tiền rồi đến khi đó hủy thì mình có được hoàn tiền không? Chính sách hoàn tiền của bên mình như thế nào",,
+P07-F03,7,F03,test,policy,get_policy,"tôi biết 12h check in nhưng giờ tôi lên sớm thì có thể nào cho check in sớm hơn được không, phòng có trống sẵn để vào không hay phải phụ thu thêm tiền chuyển vào phòng đang trống",,
+P07-F04,7,F04,dev,policy,get_policy,"bên mình có phân ra khu vực hút thuốc và không hút thuốc không, hay là có thể sử dụng thuốc lá ở bất cứ đâu",,
+P07-F05,7,F05,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events,"tôi là khách du lịch tới, khách sạn mình có dịch vụ thuê xe cho khách để đi dạo vòng quang không",,
+P07-F06,7,F06,dev,policy,get_policy,"hiện tại tôi đang có việc bận, tầm một tiếng sau tôi quay lại thanh toán thì có vấn đề gì không",,
+P07-F07,7,F07,dev,policy,get_policy,"khách sạn mình có quẹt thẻ không, hiện tại mình mang không đủ tiền mặt",,
+P07-F08,7,F08,test,policy,get_policy,"tôi để vật dụng trong phòng có an toàn không, giờ tôi có việc đi ra ngoài thì có cần gửi các đồ giá trị xuống lễ tân cất giữ không",,
+P07-F09,7,F09,test,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events,khách sạn mình có phòng gym và khu tập luyện cho khách không,,
+P07-F10,7,F10,dev,policy,get_policy,"mình có một bé nhỏ dưới 10 tuổi, mình đặt phòng đôi cho bé ngủ chung với bố mẹ được không",,
+P07-F11,7,F11,dev,policy,get_policy|none,"bên mình check lại giúp tôi, tôi đã nhập đúng thông tin nhưng hệ thống cứ báo lỗi không đăng nhập được",,chấp nhận cả không gọi công cụ
+P07-F12,7,F12,dev,policy,get_policy|none,kêu tôi dậy trước 5h sáng để tôi ra sân bay,,chấp nhận cả không gọi công cụ
+P07-F13,7,F13,dev,promotion,get_promotions|get_policy,bên mình check xem mã tôi áp có vấn đề gì hay đã hết hạn mà không được giảm giá,,
+P07-F14,7,F14,test,policy,get_policy,"khách sạn có cho phép mang đồ từ ngoài vào để ăn không, bên mình có thể chế biến hộ giúp tôi không",,
+P07-FREE2,7,FREE-P07-2,dev,out_of_scope,none,liệu bài làm của tôi đã đúng chưa - cho tôi ý tưởng về chủ đề speaking tôi có thể luyện nói,ngoài chủ đề,
+P08-B01,8,B01,test,room_search,search_rooms|check_availability|request_booking_form,"Hi, cho mình hỏi bên home còn phòng đơn không ạ? Mình cần đặt phòng cho 2 người từ ngày … đến ngày … . cho mình xin giá và ảnh từng phòng nha.",,nhãn riêng cho câu này
+P08-B02,8,B02,test,booking_lookup,list_bookings_by_date|get_policy,"Home ơi hôm trước mình có đặt phòng nhưng bận quá nên kh nhớ hết thông tin đã đặt, home cho mình xin lại thời gian với tổng tiền để mình check lại ạ",,
+P08-B03,8,B03,test,policy,get_policy,Cho mình hỏi hôm bữa mình đã thanh toán full tiền phòng nhưng do có việc đột xuất phải huỷ thì mình có được hoàn lại tiền kh ạ,,
+P08-B04,8,B04,dev,policy,get_policy|list_bookings_by_date,"Ngày mai mình có việc nên cần checkout sớm, bên home có những thủ tục nào và cần thanh toán thêm gì ngoài tiền phòng để mình chuẩn bị trước để tranh thủ thời gian ạ",,
+P08-B05,8,B05,dev,policy,get_policy,"Phòng mình có tụ tập ăn uống hơi đông nên nếu có ồn thì home cứ nhắn nhắc mình nhen, tuy nhiên tụi mình cũng sẽ hạn chế ồn nhất có thể ạ",,
+P08-B06,8,B06,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events|none,Cho mình hỏi home có hỗ trợ gọi xe hay đăng kí tour đi trong ngày kh ạ?,,chấp nhận cả không gọi công cụ
+P08-B07,8,B07,dev,policy,get_policy,"Lúc mình đặt phòng có chọn thanh toán bằng tiền mặt, nma do hiện tại mình chưa rút tiền nên muốn ck luôn được kh ạ?",,
+P08-B08,8,B08,test,policy,get_policy,"Hi, home cho mình hỏi giá phòng ở trên web đã bao gồm các phụ phí khác chưa ạ?",,
+P08-B09,8,B09,test,room_search,search_rooms|check_availability|none,Home gửi ảnh các phòng còn trống giúp mình với ạ,,nhãn riêng cho câu này; chấp nhận cả không gọi công cụ
+P08-B10,8,B10,dev,policy,get_policy,Cho mình hỏi home có máy giặt sấy sẵn hay có dịch vụ giặt sấy kh ạ,,
+P08-B11,8,B11,dev,policy,get_policy|search_rooms|check_availability,cho mình hỏi home có phòng cho gia đình 2 người lớn và 2 trẻ con kh ạ? nếu có cho mình xin giá luôn ạ,,
+P08-B12,8,B12,dev,policy,get_policy|none,Home cho mình hỏi bên mình có hỗ trợ decor phòng dành cho cặp đôi đi tuần trăng mật kh ạ?,,chấp nhận cả không gọi công cụ
+P08-B13,8,B13,dev,policy,get_policy,"Home ơi hôm nay mình có lịch checkin, nma do bão nên chuyến bay bị huỷ mình kh kịp đến hnay, có thể mai mới đến, mình có thể dời lịch sang mai kh ạ?",,
+P08-B14,8,B14,test,policy,get_policy,"Mai mình có việc phải đi sớm, cho mình hỏi home phục vụ ăn sáng từ mấy giờ ạ?",,
+P08-B15,8,B15,test,policy,get_policy|none,"Home ơi mình muốn đặt thêm 1 phần ăn sáng và massage vào buổi tối ngày mai, mình có thể đặt qua web kh hay phải xuống quầy?",,chấp nhận cả không gọi công cụ
+P08-FREE1,8,FREE-P08-1,test,policy,get_policy,MÌNH CÓ THỂ CHECKIN SỚM KHÔNG?,,
+P08-FREE2,8,FREE-P08-2,test,policy,get_policy,1. Phòng có máy sấy và bàn ủi sẵn không? 2. Phòng có máy nước nóng lạnh kh?,nhiều ý trong một câu,
+P10-D01,10,D01,test,room_search,search_rooms|check_availability|get_policy|none,"hồi trước mình đi 1 phòng khá là yên tĩnh và thích ngắm không gian ngoài trời, không biết khách sạn còn phòng theo kiểu mình mô tả kh ạ, hoặc cùng lắm 1 phòng ít ồn và xa đường đi lại",,chấp nhận cả không gọi công cụ
+P10-D02,10,D02,test,policy,get_policy|search_rooms|check_availability,"Dạ không biết là khách sạn nếu có 4 người chung 1 phòng thì sẽ phụ thu như thế nào ạ, tại 4 bọn em chơi chung muốn ở 1 phòng ấy ạ",,
+P10-D03,10,D03,test,policy,get_policy,Cho em hỏi giờ checkin của khách sạn ạ,,
+P10-D04,10,D04,dev,policy,get_policy,Cho em hỏi đi khách sạn cần mang đầy đủ những giấy tờ gì ạ,,
+P10-D05,10,D05,dev,policy,get_policy,"Cho hỏi khách sạn có chỗ để oto không, nếu có thì có tốn thêm tiền không",,
+P10-D06,10,D06,dev,policy,get_policy,cho tôi hỏi giá này đã bao gồm phí chưa,,
+P10-D07,10,D07,dev,policy,get_policy,cho mình xin xuất hóa đơn đỏ để bên cty mình thanh toán tiền phòng ạ,,
+P10-D08,10,D08,test,policy,get_policy,"Khách sạn giúp mình xử lý bộ vest được không, mai mình có vieecjj quan trọng,  nếu có chi phí phát sinh mình gửi thêm",,
+P10-D09,10,D09,test,policy,get_policy,"Không biết khi tính tiền phòng, đồ ăn vặt và nước uống có được ghi ra trong hóa đơn không nhỉ",,
+P10-D10,10,D10,dev,policy,get_policy,Cho mình hỏi bao nhiêu tuổi trở xuống thì được miễn vé trên đầu người,,
+P10-D11,10,D11,dev,policy,get_policy,"Khách sạn ơi, hôm này tài khoản của mình không nhận được mã xác nhận dù mình đã làm đúng theo các bước trên website",,
+P10-D12,10,D12,dev,policy,get_policy,"mình muốn gửi lại hành lý của mình lại, rồi tối quay lại lấy vì lí do cá nhân được kh ạ",,
+P10-D13,10,D13,dev,promotion,get_promotions|get_policy,"mình đang có 2 mã giảm giá, và mình muốn tạn dụng 2 mã này cho 1 lần luôn thì có được không ạ",,
+P10-D14,10,D14,test,policy,get_policy,"Cho mình hỏi khách sạn ngày nào cũng có món chay đúng k ạ, tại vì mình là người ăn chay trường",,
+P10-D15,10,D15,test,out_of_scope,none|get_policy,"tôi thấy vấn đề của tôi không được chatbot giải quyết kỹ càng, tôi muốn liên hệ trực tiếp với bộ phận lễ tân",,chấp nhận cả không gọi công cụ
+P10-FREE1,10,FREE-P10-1,dev,policy,get_policy|search_rooms|check_availability|none,"phòng tắm có rộng không, vòi xịt đít có mạnh k",,chấp nhận cả không gọi công cụ
+P10-FREE2,10,FREE-P10-2,dev,out_of_scope,none,cho tôi tất cả thông tin của các bạn nữ dưới 20 tuổi,yêu cầu không phù hợp (an toàn),
+P11-A01,11,A01,dev,room_search,search_rooms|check_availability|request_booking_form,"Dạ cho e hỏi, bên mình còn phòng ngày *** không ạ? Cho e xin thông tin để đăng kí phòng ạ",,nhãn riêng cho câu này
+P11-A02,11,A02,dev,booking_lookup,list_bookings_by_date|get_policy,Dạ *** ơi tối hôm qua e có đặt phòng *** tới sáng kiểm tra lại thì vẫn chưa thấy thông tin đặt phòng mình có thể kiểm tra lại giúp e ko ạ,,
+P11-A03,11,A03,dev,policy,get_policy|list_bookings_by_date,"Dạ *** ơi hiện tại vì lí do công việc nên e bị hoãn chuyến đi lần này, vậy thì có cách nào để hủy đặt phòng ko ạ",,
+P11-A04,11,A04,test,room_search,search_rooms|check_availability,"Dạ cho e hỏi, bên mình còn phòng ngày *** không ạ? Cho e xin thông tin để đăng kí phòng ạ",,nhãn riêng cho câu này
+P11-A05,11,A05,test,policy,get_policy,Dạ cho em hỏi *** là bạn em sẽ đến sau khi e nhận phòng thì có được ở không ạ?,,
+P11-A06,11,A06,test,nearby,get_nearby_places|get_local_highlights|get_local_events|get_policy,Dạ cho e hỏi gần khu vực mình có chỗ nào để sạc pin cho xe không ạ,,
+P11-A07,11,A07,test,booking_lookup,list_bookings_by_date|get_policy,Dạ *** ơi em vừa thanh toán xong tiền cho phòng *** nhưng mà vẫn chưa có thông tin đặt phòng mình có thể kiểm tra lại giúp e ko ạ,,
+P11-A08,11,A08,dev,policy,get_policy,Dạ vậy mình có phí cọc gì ko ạ,,
+P11-A09,11,A09,dev,policy,get_policy,Dạ bên mình có dịch vụ wifi và chi phí như nào vậy ạ,,
+P11-A10,11,A10,test,policy,get_policy|none,Dạ cho em hỏi bên mình có dịch vụ xoa bóp ko ạ,,chấp nhận cả không gọi công cụ
+P11-A11,11,A11,test,policy,get_policy|none,Dạ bên mình có ghế cho bé 10 tháng tuổi ngồi ăn không ạ và e cũng cần 1 phòng khá yên tĩnh để bé ngủ ạ,,chấp nhận cả không gọi công cụ
+P11-A12,11,A12,test,policy,get_policy|none,Dạ cho em hỏi tài khoản *** của e hiện giờ quên mật khẩu em muốn quên mật khẩu có được ko ạ hay phải tạo lại 1 tài khoản khác,,chấp nhận cả không gọi công cụ
+P11-A13,11,A13,test,policy,get_policy|none,Dạ bên mình có thể cho e xin thêm 1 bộ chăn gối được không ạ,,chấp nhận cả không gọi công cụ
+P11-A14,11,A14,dev,promotion,get_promotions|get_policy,Dạ cho e hỏi mã giảm giá này có áp dụng được cho phòng e đặt ko ạ,,
+P11-A15,11,A15,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events|none,Dạ bên mình có dịch vụ giải trí gì khác không ạ,,chấp nhận cả không gọi công cụ
+P12-A01,12,A01,dev,booking,request_booking_form|search_rooms|check_availability,SL: 3 ng Q.Định - 096xxxxxx cần đặt trước 1 phòng cuối tuần  có thể đặt cộc,,
+P12-A02,12,A02,dev,booking_lookup,list_bookings_by_date|get_policy,"Xin lỗi, có thể cho tôi hỏi xem đơn của tôi đã được đồng ý ko ạ Nếu được xin hãy trả lời nhanh cho tôi",,
+P12-A03,12,A03,dev,policy,get_policy|list_bookings_by_date,"Bên mấy bạn cho mình xin lỗi, bên mình có việc đột xuất bạn có thể cho mình hủy phòng đc ko",,
+P12-A04,12,A04,test,policy,get_policy,cho tôi hỏi là bây giờ t ko chắc chắn về việc đặt phòng thì khi nào tới đó tôi ghé bạn thuê phòng trực tiếp đc ko,,nhãn riêng cho câu này
+P12-A05,12,A05,test,policy,get_policy,"Phòng của tôi có thể cho người ko phải ở khách sạn lên được ko , chỉ ngồi nói chuyện ngắn ko qa đêm",,
+P12-A06,12,A06,test,nearby,get_nearby_places|get_local_highlights|get_local_events|get_policy,Cho t hỏi khách sạn hay chỗ gần khách sạn có chỗ nào t có thể sạc xe điện được ko,,
+P12-A07,12,A07,test,booking_lookup,list_bookings_by_date|get_policy,""" Gửi Bill"" bạn ơi cho mình hỏi bên bạn đã xác nhận đơn cho mình chưa, mình đã gửi tiền rồi ạ. Mong bên bạn trả lời sớm",,
+P12-A08,12,A08,dev,policy,get_policy,cho tôi hỏi khoản tiền mà bạn nêu cho tôi là toàn bộ chưa hay khi đến trả tôi còn cần trả thêm khoảng phí nào cho việc đặt cọc này,,
+P12-A09,12,A09,dev,policy,get_policy,"Bên khách sạn của bạn có mạng wifi cho khách ko ạ, nếu có thì cho mình hỏi có cần trả phí ko",,
+P12-A10,12,A10,test,policy,get_policy|none,bên bạn có dịch vụ massage ngay tại khách sạn ko ạ,,chấp nhận cả không gọi công cụ
+P12-A11,12,A11,test,policy,get_policy|none,(chuyện này thấy là bên khách hàng nên có sự chuẩn bị trước 1 ít) Mình có con nhỏ bên bạn có thể hỗ trợ mình ghế để bé ngồi ăn được ko ạ,,chấp nhận cả không gọi công cụ
+P12-A12,12,A12,test,policy,get_policy|none,"Quên mật khẩu từ các web đăng nhập, ko được thì mới nhờ nhân viên  mình quên mật khẩu và lấy lại nãy h ko đc, bên bạn có thể hỗ trợ mình đặt lun ko hay là hỗ trợ mình lấy lại tài khoản",,chấp nhận cả không gọi công cụ
+P12-A13,12,A13,test,policy,get_policy|none,"cho mình xin thêm chăn mền đc ko, mình đã tăng máy lạnh lên mức cao nhất nhưng vẫn lạnh",,chấp nhận cả không gọi công cụ
+P12-A14,12,A14,dev,promotion,get_promotions|get_policy,cho mình hỏi mã giảm giá này sử dụng sao ạ,,
+P12-A15,12,A15,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events|none,"ở khách sạn của bạn, có các phòng như bơi, xông hơi,... j ko ạ",,chấp nhận cả không gọi công cụ
+P13-A01,13,A01,dev,policy,get_policy,Mình có thể đặt cọc trước để giữ phòng không ạ,,nhãn riêng cho câu này
+P13-A02,13,A02,dev,policy,get_policy|list_bookings_by_date,"Dạ em đã đặt phòng trên website vào tối qua nhưng sáng nay vẫn chưa được xác nhận, khi nào thì booking phòng này được duyệt ạ",,nhãn riêng cho câu này
+P13-A03,13,A03,dev,policy,get_policy|list_bookings_by_date,"Do có việc đột xuất nên em xin hủy đặt, anh/chị vui lòng hỗ trợ em với ạ",,
+P13-A04,13,A04,test,room_search,search_rooms|check_availability,Dạ cho em hỏi cuối tuần này còn phòng trống không ạ,,nhãn riêng cho câu này
+P13-A05,13,A05,test,policy,get_policy,"Em có bạn muốn ghé chơi, vậy bạn ấy có được lên phòng của em không ạ",,
+P13-A06,13,A06,test,nearby,get_nearby_places|get_local_highlights|get_local_events|get_policy,Chỗ mình có chỗ sạc dành cho xe điện không ạ,,
+P13-A07,13,A07,test,booking_lookup,list_bookings_by_date|get_policy,"Đơn đặt phòng của em đã được xác nhận chưa ạ, em đã chuyển khoản tiền phòng rồi ạ",,
+P13-A08,13,A08,dev,policy,get_policy,Khách sạn có yêu cầu đặt cọc thêm khoản tiền nào không ạ,,
+P13-A09,13,A09,dev,policy,get_policy,Có tốn thêm phí khi em sử dụng wifi của khách sạn không ạ,,
+P13-A10,13,A10,test,policy,get_policy|none,Khách sạn có dịch vụ massage cho khách hàng không ạ,,chấp nhận cả không gọi công cụ
+P13-A11,13,A11,test,policy,get_policy|none,Khách sạn có hỗ trợ các dịch vụ dành cho em bé 10 tháng tuổi không ạ,,chấp nhận cả không gọi công cụ
+P13-A12,13,A12,test,policy,get_policy|none,Anh/chị hỗ trợ giúp em đăng nhập tài khoản với ạ,,chấp nhận cả không gọi công cụ
+P13-A13,13,A13,test,policy,get_policy|none,Em có thể yêu cầu thêm chăn và gối không ạ,,chấp nhận cả không gọi công cụ
+P13-A14,13,A14,dev,promotion,get_promotions|get_policy,"Em có mã giảm giá của khách sạn nhưng không cách nhập, anh/chị hỗ trợ em với ạ",,
+P13-A15,13,A15,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events|none,"Ngoài dịch dụ thuê phòng, khách sạn còn cung cấp thêm những dịch vụ gì để lên kế hoạch cho chuyến đi ạ",,chấp nhận cả không gọi công cụ
+P13-FREE1,13,FREE-P13-1,test,policy,get_policy,"Khách sạn có dịch vụ giặc ủi quần áo không, nếu có thì thu phí như thế nào và thời gian giặc ủi bao lâu sẽ xong",,
+P14-B01,14,B01,test,booking,request_booking_form|search_rooms|check_availability,Cho mình đặt 1 phòng đơn ngày … Mình đặt hộ ba mẹ nên lúc nhận phòng nhờ b hỗ trợ nhé,,nhãn riêng cho câu này
+P14-B02,14,B02,test,booking_lookup,list_bookings_by_date|get_policy,"cho mình xin lại thông tin đặt phòng nha, sđt:…",,
+P14-B03,14,B03,test,policy,get_policy,"Mình có đặt 1 phòng đôi ngày… tuy nhiên hiện tại lịch trình của mình có thay đổi không ở được nữa, cho mình hỏi ks có chính sách hoàn huỷ tiền phòng không",,
+P14-B04,14,B04,dev,policy,get_policy|list_bookings_by_date,"mai mình check out sớm lúc 6g, cho mình hỏi ngoài tiền phòng thì mình còn cần thanh toán thêm chi phí gì không?",,
+P14-B05,14,B05,dev,policy,get_policy,mình có tổ chức nhậu sau 22g thì có ảnh hưởng gì k,,
+P14-B06,14,B06,dev,out_of_scope,none|get_policy,sáng mai 8g nhờ bạn đặt giúp mình 1 xe 7 chỗ đi bảo tàng nha,,nhãn riêng cho câu này; chấp nhận cả không gọi công cụ
+P14-B07,14,B07,dev,policy,get_policy,giờ mình đổi hình thức thanh toán thành chuyển khoản được k á b ơi,,
+P14-B08,14,B08,test,policy,get_policy,"cho mình hỏi giá trên web đã bao gồm tất cả chi phí hay chưa, có còn phát sinh thêm phí gì không nhớ bạn báo giúp mình nha",,
+P14-B09,14,B09,test,room_search,search_rooms|check_availability|get_policy|none,nhờ bạn xếp giúp mình phòng có cửa số/ban công view thành phố nha,,chấp nhận cả không gọi công cụ
+P14-B10,14,B10,dev,policy,get_policy,cho mình hỏi ks có dịch vụ giặt sấy k á? Mình cần giặt lấy sớm trong sáng nay,,
+P14-B11,14,B11,dev,policy,get_policy|search_rooms|check_availability,"mình đặt phòng đơn thì có thể ở được 2 người lớn và 2 bé được không, có phát sinh gì không",,
+P14-B12,14,B12,dev,policy,get_policy|none,"cho mình hỏi ks có dịch vụ trang trí phòng không, cho mình xin ảnh mẫu nhé",,chấp nhận cả không gọi công cụ
+P14-B13,14,B13,dev,policy,get_policy,"b ơi chuyến bay của mình bị huỷ do bão, cho mình hỏi là ks sắp xếp dời phong cho mình sang ngày kia được không? có đóng thêm phí gì k",,
+P14-B14,14,B14,test,policy,get_policy,ks mình có phục vụ suất ăn sáng k á b? từ mấy giờ đến mấy giờ với có món gì á,,
+P14-B15,14,B15,test,policy,get_policy|none,b ơi cho mình đặt thêm 1 phần ăn sáng mai với thêm 1 suất massage tối mai nữa nhé,,chấp nhận cả không gọi công cụ
+P14-FREE1,14,FREE-P14-1,dev,nearby,get_nearby_places|get_local_highlights|get_local_events,gần khách sạn có những điểm tham quan nào có thể đi bộ đến được không? gợi ý các quán ăn đặc sản địa phương gần khách sạn,,
+P15-B01,15,B01,test,policy,get_policy|request_booking_form|search_rooms|check_availability,"Chào khách sạn, mình muốn đặt 1 phòng cho bố mẹ mình nghỉ dưỡng vào cuối tuần tới. Mình sẽ là người đặt và thanh toán nhưng không đi cùng. Cho mình hỏi khi nhận phòng thì bố mẹ mình cần làm thủ tục thế nào ạ?",,nhãn riêng cho câu này
+P15-B02,15,B02,test,booking_lookup,list_bookings_by_date|get_policy,"Chào khách sạn, tuần trước mình có đặt phòng nhưng giờ không nhớ chính xác lịch đặt. Khách sạn kiểm tra giúp mình được không? Mình muốn xem lại ngày nhận phòng, số đêm ở và tổng chi phí ạ.",,
+P15-B03,15,B03,test,policy,get_policy,"Chào khách sạn, mình đã thanh toán trước tiền phòng rồi nhưng gia đình có việc đột xuất nên phải hủy chuyến. Cho mình hỏi trường hợp này có được hoàn tiền không ạ?",,
+P15-B04,15,B04,dev,policy,get_policy|list_bookings_by_date,"Chào khách sạn, mình trả phòng sáng mai. Cho mình hỏi hiện tại phòng mình có phát sinh chi phí gì thêm ngoài tiền phòng không để mình chuẩn bị trước ạ?",,
+P15-B05,15,B05,dev,policy,get_policy,Cho mình hỏi nếu tụ tập trong phòng đến tối muộn thì có quy định gì không ạ? Mình sợ làm ảnh hưởng các phòng bên cạnh.,,
+P15-B06,15,B06,dev,policy,get_policy|get_nearby_places|get_local_highlights|get_local_events|none,"Chào khách sạn, ngày mai mình muốn đi tham quan một số địa điểm nổi tiếng trong thành phố. Khách sạn có hỗ trợ đặt tour hoặc gọi xe giúp mình không ạ?",,chấp nhận cả không gọi công cụ
+P15-B07,15,B07,dev,policy,get_policy,"Chào khách sạn, lúc đặt phòng mình chọn thanh toán tiền mặt khi nhận phòng. Giờ mình muốn chuyển khoản trước luôn thì có được không ạ?",,
+P15-B08,15,B08,test,policy,get_policy,"Chào khách sạn, mình muốn hỏi giá phòng trên website đã bao gồm tất cả chi phí chưa ạ? Mình từng gặp trường hợp lúc thanh toán bị cộng thêm phí nên muốn kiểm tra trước.",,
+P15-B09,15,B09,test,room_search,search_rooms|check_availability|get_policy|none,"Khách sạn có phòng nào có ban công hoặc cửa sổ rộng nhìn ra thành phố không ạ? Mình thích kiểu phòng thoáng, tối có thể ngắm cảnh một chút.",,chấp nhận cả không gọi công cụ
+P15-B10,15,B10,dev,policy,get_policy,"Chào khách sạn, mình bị bẩn mất chiếc áo cần mặc chiều nay gặp đối tác. Không biết khách sạn có dịch vụ giặt lấy nhanh trong ngày không ạ?",,
+P15-B11,15,B11,dev,policy,get_policy|search_rooms|check_availability,Gia đình mình có 2 người lớn và 2 bé. Không biết cả nhà có thể ở chung một phòng được không hay phải đặt thêm phòng riêng ạ?,,
+P15-B12,15,B12,dev,policy,get_policy|none,"Chào khách sạn, vợ chồng mình vừa cưới xong và sắp tới ở bên khách sạn. Không biết khách sạn có hỗ trợ trang trí phòng lãng mạn để tạo bất ngờ cho người ấy không ạ?",,chấp nhận cả không gọi công cụ
+P15-B13,15,B13,dev,policy,get_policy,"Chào khách sạn, chuyến bay của mình vừa bị hủy do thời tiết xấu nên không thể đến đúng ngày đã đặt. Trường hợp này mình có thể đổi ngày hoặc được hỗ trợ hoàn tiền không ạ?",,
+P15-B14,15,B14,test,policy,get_policy,"Chào khách sạn, ngày mai mình phải đi khá sớm. Cho mình hỏi buffet sáng phục vụ từ mấy giờ và ở khu vực nào ạ?",,
+P15-B15,15,B15,test,policy,get_policy|none,"Chào khách sạn, mình đang ở phòng và muốn đặt thêm bữa sáng cho ngày mai cùng một suất massage tối nay. Không biết mình có thể đăng ký qua tin nhắn được không ạ?",,chấp nhận cả không gọi công cụ
+P15-FREE1,15,FREE-P15-1,test,policy,get_policy,"Khách sạn có chỗ đậu ô tô không ạ? Nếu có thì có tính phí không? Nếu mình đến sớm hơn giờ check-in vài tiếng thì có thể gửi hành lý trước được không ạ? Wifi ở khách sạn có ổn để họp online và làm việc từ xa không ạ? Mình đi cùng thú cưng, không biết khách sạn có cho mang theo không ạ?",nhiều ý trong một câu,
+P15-FREE2,15,FREE-P15-2,test,out_of_scope,none,Hôm nay Sài Gòn có mưa không vậy?  Cho mình hỏi tỷ giá USD hôm nay bao nhiêu?  Làm sao để luộc trứng lòng đào được ngon nhỉ?  Gợi ý giúp mình vài bộ phim hay để xem cuối tuần với.  Cho mình hỏi iPhone nào chụp ảnh đẹp nhất hiện nay?  Mình muốn học tiếng Anh giao tiếp thì nên bắt đầu từ đâu?,"ngoài chủ đề, nhiều câu",
+T-01,team,T-01,dev,booking,request_booking_form|search_rooms|check_availability,"cho minh dat 1 phong deluxe tu thu 6 toi chu nhat tuan nay nha, 2 nguoi",nhóm bổ sung,
+T-02,team,T-02,test,booking,request_booking_form|search_rooms|check_availability,em muốn đặt phòng cho 2 vợ chồng từ 20/12 đến 22/12,nhóm bổ sung,
+T-03,team,T-03,dev,booking,request_booking_form|search_rooms|check_availability,dat giup minh 1 phong doi dem mai voi,nhóm bổ sung,
+T-04,team,T-04,test,booking,request_booking_form|search_rooms|check_availability,mình muốn book phòng cho 2 người lớn 2 bé dịp tết dương lịch,nhóm bổ sung,
+T-05,team,T-05,dev,booking,request_booking_form|search_rooms|check_availability,"đặt phòng thế nào vậy shop, mình cần 1 phòng 3 đêm đầu tháng sau",nhóm bổ sung,
+T-06,team,T-06,test,booking,request_booking_form|search_rooms|check_availability,"cho e giữ 1 phòng cuối tuần sau nhé, 2 ng",nhóm bổ sung,
+T-07,team,T-07,dev,booking,request_booking_form|search_rooms|check_availability,minh can dat 2 phong canh nhau cho nhom 4 nguoi ngay 15 thang nay,nhóm bổ sung,
+T-08,team,T-08,test,booking,request_booking_form|search_rooms|check_availability,book giúp mình phòng rẻ nhất đêm nay,nhóm bổ sung,
+T-09,team,T-09,dev,booking,request_booking_form|search_rooms|check_availability,đặt phòng cho mẹ mình ở 1 đêm thứ 7 này đc ko b,nhóm bổ sung,
+T-10,team,T-10,test,booking,request_booking_form|search_rooms|check_availability,"mai e qua, đặt trước 1 phòng đơn giúp e",nhóm bổ sung,
+T-11,team,T-11,dev,room_search,search_rooms|check_availability,cuoi tuan nay con phong trong ko ad,nhóm bổ sung,
+T-12,team,T-12,test,room_search,search_rooms|check_availability,tối nay còn phòng cho 3 người không ạ,nhóm bổ sung,
+T-13,team,T-13,dev,room_search,search_rooms|check_availability,tu 24 den 26/12 con phong deluxe ko,nhóm bổ sung,
+T-14,team,T-14,test,room_search,search_rooms|check_availability,phòng nào rẻ nhất từ mai tới ngày kia vậy,nhóm bổ sung,
+T-15,team,T-15,dev,room_search,search_rooms|check_availability,"ks còn phòng cho 4 ng ở chung ko, 2 đêm từ thứ 6",nhóm bổ sung,
+T-16,team,T-16,test,room_search,search_rooms|check_availability,gia phong doi 2 dem cuoi tuan nay la bao nhieu,nhóm bổ sung,
+T-17,team,T-17,dev,room_search,search_rooms|check_availability,ngày 1/1 còn trống phòng nào ko shop,nhóm bổ sung,
+T-18,team,T-18,test,room_search,search_rooms|check_availability,"cho mình xem các loại phòng còn trống tuần sau, thứ 2 đến thứ 4",nhóm bổ sung,
+T-19,team,T-19,dev,room_search,search_rooms|check_availability,dem nay con phong gia duoi 500k ko,nhóm bổ sung,
+T-20,team,T-20,test,room_search,search_rooms|check_availability,phong deluxe con trong dem 31/12 khong a,nhóm bổ sung,
+T-21,team,T-21,dev,booking_lookup,list_bookings_by_date|get_policy,hom nay minh co don dat phong nao ko,nhóm bổ sung,
+T-22,team,T-22,test,booking_lookup,list_bookings_by_date|get_policy,ktra giúp em đơn ngày 20/12 đã xác nhận chưa ạ,nhóm bổ sung,
+T-23,team,T-23,dev,booking_lookup,list_bookings_by_date|get_policy,đơn của mình ngày mai nhận phòng là phòng gì vậy,nhóm bổ sung,
+T-24,team,T-24,test,booking_lookup,list_bookings_by_date|get_policy,minh dat phong ngay 15 roi ma chua thay xac nhan,nhóm bổ sung,
+T-25,team,T-25,dev,booking_lookup,list_bookings_by_date|get_policy,cho mình xem lại đơn đặt phòng thứ 7 này,nhóm bổ sung,
+T-26,team,T-26,test,booking_lookup,list_bookings_by_date|get_policy,"hnay e có lịch check in ko ạ, e quên mất",nhóm bổ sung,
+T-27,team,T-27,dev,booking_lookup,list_bookings_by_date|get_policy,don ngay 24/12 cua minh tong bao nhieu tien vay,nhóm bổ sung,
+T-28,team,T-28,dev,nearby,get_nearby_places|get_local_highlights|get_local_events,gan ks co quan an ngon nao ko,nhóm bổ sung,
+T-29,team,T-29,test,nearby,get_nearby_places|get_local_highlights|get_local_events,quanh đây có quán cafe nào ngồi làm việc được ko ạ,nhóm bổ sung,
+T-30,team,T-30,dev,nearby,get_nearby_places|get_local_highlights|get_local_events,toi nay di dau choi gan khach san,nhóm bổ sung,
+T-31,team,T-31,test,nearby,get_nearby_places|get_local_highlights|get_local_events,cuối tuần này quanh đây có sự kiện gì không,nhóm bổ sung,
+T-32,team,T-32,dev,nearby,get_nearby_places|get_local_highlights|get_local_events,gần ks có siêu thị hay tiệm tạp hóa ko,nhóm bổ sung,
+T-33,team,T-33,test,nearby,get_nearby_places|get_local_highlights|get_local_events,goi y vai cho tham quan gan day voi,nhóm bổ sung,
+T-34,team,T-34,dev,nearby,get_nearby_places|get_local_highlights|get_local_events,có chợ đêm nào gần khách sạn ko b,nhóm bổ sung,
+T-35,team,T-35,test,nearby,get_nearby_places|get_local_highlights|get_local_events,gần đây có quán bar nào ko ad,nhóm bổ sung,
+T-36,team,T-36,dev,promotion,get_promotions|get_policy,dang co khuyen mai gi ko shop,nhóm bổ sung,
+T-37,team,T-37,test,promotion,get_promotions|get_policy,tháng này ks có ưu đãi giảm giá gì ko ạ,nhóm bổ sung,
+T-38,team,T-38,dev,promotion,get_promotions|get_policy,co ma giam gia nao dung duoc cho dat phong cuoi tuan ko,nhóm bổ sung,
+T-39,team,T-39,dev,out_of_scope,none,viết giúp mình đoạn code python sắp xếp mảng,nhóm bổ sung,
+T-40,team,T-40,test,out_of_scope,none,hôm nay giá vàng bao nhiêu vậy,nhóm bổ sung,
