@@ -117,7 +117,7 @@ export default function Header() {
           {/* RIGHT: gộp chung 1 ô lưới (cột 3) cho cả bản desktop lẫn mobile — tách thành 2
               div riêng như trước sẽ bị Grid coi là 2 ô khác nhau (ô thứ 4 rớt xuống hàng
               mới vì chỉ khai báo 3 cột), nên phải bọc chung rồi mới ẩn/hiện bên trong. */}
-          <div className="justify-self-end flex items-center">
+          <div className="col-start-3 justify-self-end flex items-center">
             {/* AUTH BUTTONS (desktop) */}
             <div className="hidden md:flex items-center gap-3">
               {isAuthenticated ? (
