@@ -1,0 +1,148 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="smartstay-modular-monolith" name="Modular Monolith">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== Giao diện người dùng ===== -->
+        <mxCell id="ui" value="Giao diện người dùng" style="rounded=1;arcSize=4;dashed=1;fillColor=none;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=10;fontStyle=2;fontColor=#6c8ebf;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="760" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ui1" value="Website khách hàng&lt;br&gt;(React 19 + Vite)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="70" y="55" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ui2" value="Ứng dụng di động&lt;br&gt;(React Native + Expo)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="55" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ui3" value="Trang quản trị lễ tân / QTV&lt;br&gt;(React 19 + Vite)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="570" y="55" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Modular Monolith ===== -->
+        <mxCell id="mono" value="Modular Monolith (NestJS 11) – các module chỉ gọi nhau qua service được export" style="rounded=1;arcSize=3;dashed=1;fillColor=none;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=10;fontStyle=2;fontColor=#4d8a3c;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="760" height="330" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 1 -->
+        <mxCell id="m1" value="Module &lt;b&gt;reservations&lt;/b&gt;&lt;br&gt;(phòng, đặt phòng,&lt;br&gt;khuyến mãi, đánh giá)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="200" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="Module &lt;b&gt;payments&lt;/b&gt;&lt;br&gt;(PayOS, webhook)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="202" y="200" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="Module &lt;b&gt;cash-ledger&lt;/b&gt;&lt;br&gt;(sổ thu tiền theo ca)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="349" y="200" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="Module &lt;b&gt;refund-requests&lt;/b&gt;&lt;br&gt;(hoàn tiền)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="496" y="200" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="Module &lt;b&gt;services&lt;/b&gt;&lt;br&gt;(dịch vụ đi kèm)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="643" y="200" width="135" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 2 -->
+        <mxCell id="m6" value="Module &lt;b&gt;ai-agent&lt;/b&gt;&lt;br&gt;(hội thoại, 11 công cụ,&lt;br&gt;FAQ &amp;amp; RAG)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="272" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" value="Module &lt;b&gt;llm&lt;/b&gt;&lt;br&gt;(LlmProvider,&lt;br&gt;GeminiProvider)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="202" y="272" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" value="Module &lt;b&gt;auth&lt;/b&gt;, &lt;b&gt;users&lt;/b&gt;,&lt;br&gt;&lt;b&gt;accounts&lt;/b&gt;&lt;br&gt;(xác thực, tài khoản)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="349" y="272" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="Module &lt;b&gt;chat&lt;/b&gt;&lt;br&gt;(khách – lễ tân)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="496" y="272" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" value="Module &lt;b&gt;hotel-config&lt;/b&gt;&lt;br&gt;(vị trí, chính sách huỷ,&lt;br&gt;địa điểm, sự kiện)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="643" y="272" width="135" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 3 -->
+        <mxCell id="m11" value="Module &lt;b&gt;notifications&lt;/b&gt;&lt;br&gt;(thông báo)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="344" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m12" value="Module &lt;b&gt;realtime&lt;/b&gt;&lt;br&gt;(gateway Socket.IO)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="202" y="344" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m13" value="Module &lt;b&gt;shifts&lt;/b&gt;&lt;br&gt;(loại ca, phân ca,&lt;br&gt;nhận/giao ca)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="349" y="344" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m14" value="Module &lt;b&gt;revenue&lt;/b&gt;,&lt;br&gt;&lt;b&gt;dashboard&lt;/b&gt;&lt;br&gt;(báo cáo, tổng quan)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="496" y="344" width="135" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m15" value="Module &lt;b&gt;uploads&lt;/b&gt;, &lt;b&gt;mail&lt;/b&gt;&lt;br&gt;(tải ảnh, gửi email)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="643" y="344" width="135" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Hàng 4: thành phần dùng chung -->
+        <mxCell id="s1" value="Tiến trình định kỳ (@nestjs/schedule):&lt;br&gt;tự đóng ca, quét sự kiện địa phương" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="420" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Bảo mật dùng chung: JWT Guard, RolesGuard,&lt;br&gt;Throttler, Helmet, ValidationPipe" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="420" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Module &lt;b&gt;redis&lt;/b&gt;&lt;br&gt;(kết nối Redis dùng chung)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="555" y="420" width="223" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Kho dữ liệu ===== -->
+        <mxCell id="data" value="Kho dữ liệu" style="rounded=1;arcSize=4;dashed=1;fillColor=none;strokeColor=#d79b00;verticalAlign=top;align=left;spacingLeft=10;fontStyle=2;fontColor=#b07d00;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="550" width="760" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="PostgreSQL (Neon)&lt;br&gt;+ TypeORM migration" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="55" y="585" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="Redis (Upstash)&lt;br&gt;(khoá đặt phòng, OTP,&lt;br&gt;refresh token)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="585" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="Pinecone&lt;br&gt;(vector FAQ cho RAG)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="425" y="585" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" value="Cloudflare R2&lt;br&gt;(ảnh phòng, chứng từ)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="610" y="585" width="170" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Dịch vụ bên thứ ba ===== -->
+        <mxCell id="ext" value="Dịch vụ bên thứ ba" style="rounded=1;arcSize=4;dashed=1;fillColor=none;strokeColor=#b85450;verticalAlign=top;align=left;spacingLeft=10;fontStyle=2;fontColor=#b85450;html=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="20" width="200" height="640" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Vietmap&lt;br&gt;(gợi ý địa chỉ, bản đồ)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="870" y="60" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Google Gemini&lt;br&gt;(LLM, embedding)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="870" y="190" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="PayOS / VietQR&lt;br&gt;(thanh toán QR)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="870" y="265" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Google OAuth 2.0,&lt;br&gt;Google Places API" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="870" y="340" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Cloudflare Turnstile&lt;br&gt;(chống bot)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="870" y="415" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Brevo SMTP&lt;br&gt;(gửi email OTP)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="870" y="490" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Mũi tên ===== -->
+        <mxCell id="a1" value="REST /api/v1 + JWT" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ui" target="mono">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Socket.IO: sơ đồ phòng, thông báo, chat" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.62;exitY=0;exitDx=0;exitDy=0;entryX=0.62;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="mono" target="ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="TypeORM / ioredis / SDK" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="mono" target="data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="HTTPS" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.492;entryDx=0;entryDy=0;" edge="1" parent="1" source="mono" target="ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="HTTPS" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.086;entryDx=0;entryDy=0;" edge="1" parent="1" source="ui" target="ext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

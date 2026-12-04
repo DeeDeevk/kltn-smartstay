@@ -40,6 +40,12 @@ export class AiAgentController {
     );
   }
 
+  // Phải đứng trước 'conversations/:id', nếu không Nest hiểu "latest" là một id.
+  @Get('conversations/latest')
+  getLatestConversation(@Req() req: AuthenticatedRequest) {
+    return this.aiAgentService.getLatestConversation(req.user?.userId ?? null);
+  }
+
   @Get('conversations/:id')
   getHistory(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.aiAgentService.getHistory(id, req.user?.userId ?? null);

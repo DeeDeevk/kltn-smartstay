@@ -15,6 +15,7 @@ import { useAuth } from "../context/AuthContext";
 import {
   useLazyGetAiHistoryQuery,
   useSendAiMessageMutation,
+  useLazyGetLatestAiConversationQuery,
 } from "../services/aiAgent";
 import useDraggableWidget from "../hooks/useDraggableWidget";
 import useExclusiveChatPanel from "../hooks/useExclusiveChatPanel";
@@ -116,8 +117,12 @@ const AiChatbot = () => {
   const isAuthRoute = AUTH_ROUTES.includes(location.pathname);
 
   const [sendAiMessage, { isLoading: isSending }] = useSendAiMessageMutation();
-  const [loadHistory, { isFetching: isLoadingHistory }] =
+  const [loadHistory, { isFetching: isFetchingHistory }] =
     useLazyGetAiHistoryQuery();
+  const [loadLatest, { isFetching: isFetchingLatest }] =
+    useLazyGetLatestAiConversationQuery();
+  // Gộp 2 cách nạp lịch sử: các chỗ đang khoá ô nhập / hiện "đang tải" giữ nguyên.
+  const isLoadingHistory = isFetchingHistory || isFetchingLatest;
 
   // Chỉ theo dõi userId (không phải cả object user) — object user đổi mỗi lần cập
   // nhật hồ sơ, nhưng như vậy vẫn là cùng một người, không được xoá khung chat.
@@ -168,15 +173,12 @@ const AiChatbot = () => {
     const previousUserId = previousUserIdRef.current;
     previousUserIdRef.current = userId;
 
-    // Khách vãng lai vừa đăng nhập: GIỮ nguyên cuộc trò chuyện đang dở (backend tự
-    // gắn hội thoại chưa có chủ vào tài khoản vừa đăng nhập) để khách đặt phòng tiếp
-    // mà không phải trao đổi lại từ đầu.
-    if (!previousUserId && userId) {
+    // Chỉ giữ khung chat khi khách vãng lai đang chat dở. Không có thì rơi xuống reset
+    // bên dưới (historyLoadedForRef = null) để effect nạp lịch sử của tài khoản chạy.
+    if (!previousUserId && userId && conversationId) {
       historyLoadedForRef.current = userId;
-      if (conversationId) {
-        storeConversationId(userId, conversationId);
-        clearStoredConversationId("guest");
-      }
+      storeConversationId(userId, conversationId);
+      clearStoredConversationId("guest");
       return;
     }
 
@@ -190,10 +192,27 @@ const AiChatbot = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
-  // Nạp lại cuộc hội thoại gần nhất của user khi mở widget lần đầu (VD sau F5).
+  // Mở widget lần đầu: user đã đăng nhập lấy hội thoại gần nhất từ server (đúng trên
+  // mọi thiết bị); khách vãng lai dùng conversationId nhớ trong localStorage.
   useEffect(() => {
     if (!isOpen || historyLoadedForRef.current === storageId) return;
     historyLoadedForRef.current = storageId;
+
+    if (userId) {
+      loadLatest()
+        .unwrap()
+        .then((latest) => {
+          if (currentUserIdRef.current !== userId || !latest?.conversationId)
+            return;
+          setConversationId(latest.conversationId);
+          setMessages(buildMessagesFromHistory(latest.messages));
+          storeConversationId(userId, latest.conversationId);
+        })
+        .catch(() => {
+          // Lỗi mạng/server: giữ lời chào, khách chat tiếp sẽ tạo hội thoại mới.
+        });
+      return;
+    }
 
     const storedId = readStoredConversationId(storageId);
     if (!storedId) return;
@@ -206,10 +225,9 @@ const AiChatbot = () => {
         setMessages(buildMessagesFromHistory(history));
       })
       .catch(() => {
-        // Hội thoại không còn tồn tại/không thuộc user này -> bắt đầu hội thoại mới.
         clearStoredConversationId(storageId);
       });
-  }, [isOpen, userId, storageId, loadHistory]);
+  }, [isOpen, userId, storageId, loadHistory, loadLatest]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

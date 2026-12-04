@@ -411,23 +411,81 @@ export const EVAL_SET: EvalItem[] = [
     expected: 'Làm sao để liên hệ trực tiếp với lễ tân?',
   },
 
-  // ── Không có đáp án: gần chủ đề khách sạn nhưng kho FAQ chưa có ──
-  { query: 'khách sạn có cho mang chó mèo không', expected: null },
-  { query: 'được hút thuốc trong phòng không', expected: null },
-  { query: 'mật khẩu wifi là gì', expected: null },
+  // ── Ban đầu gán "không có đáp án", nhưng kho FAQ (91 câu) CÓ FAQ tương ứng ──
+  // Sửa nhãn ngày 2026-12-03 khi chấm câu trả lời end-to-end. Giữ nguyên VỊ TRÍ để
+  // không đổi việc chia dev/test (i % 2) của các câu khác.
+  {
+    query: 'khách sạn có cho mang chó mèo không',
+    expected: 'Khách sạn có cho phép mang theo thú cưng (chó, mèo) không?',
+  },
+  {
+    query: 'được hút thuốc trong phòng không',
+    expected: 'Khách sạn có cho phép hút thuốc lá trong phòng không?',
+  },
+  {
+    query: 'mật khẩu wifi là gì',
+    expected: 'Khách sạn có mạng Wifi miễn phí không và mật khẩu là gì?',
+  },
   { query: 'gần khách sạn có quán ăn ngon không', expected: null },
-  { query: 'khách sạn có hồ bơi không', expected: null },
-  { query: 'có chỗ đậu xe ô tô không', expected: null },
+  {
+    query: 'khách sạn có hồ bơi không',
+    expected: 'Hồ bơi của khách sạn mở cửa vào những khung giờ nào?',
+  },
+  {
+    query: 'có chỗ đậu xe ô tô không',
+    expected: 'Khách sạn có bãi đỗ xe ô tô không và có mất phí không?',
+  },
   { query: 'địa chỉ khách sạn ở đâu', expected: null },
-  { query: 'trẻ em dưới 6 tuổi có tính tiền không', expected: null },
-  { query: 'có kê thêm giường phụ được không', expected: null },
-  { query: 'khách sạn có phòng gym không', expected: null },
-  { query: 'có xuất hóa đơn đỏ cho công ty không', expected: null },
-  { query: 'có gửi hành lý sau khi trả phòng được không', expected: null },
-  { query: 'bạn bè đến thăm có được lên phòng không', expected: null },
-  { query: 'trong phòng có két sắt không', expected: null },
+  {
+    query: 'trẻ em dưới 6 tuổi có tính tiền không',
+    expected: 'Khách sạn có chính sách phụ thu đối với trẻ em như thế nào?',
+  },
+  {
+    // Kho có 2 FAQ gần trùng về giường phụ; chọn câu sát nghĩa nhất.
+    query: 'có kê thêm giường phụ được không',
+    expected: 'Khách sạn có hỗ trợ kê thêm giường phụ (Extra bed) không?',
+  },
+  {
+    query: 'khách sạn có phòng gym không',
+    expected: 'Khách lưu trú có được sử dụng phòng tập Gym miễn phí không?',
+  },
+  {
+    query: 'có xuất hóa đơn đỏ cho công ty không',
+    expected:
+      'Tôi có thể xuất hóa đơn giá trị gia tăng (VAT) điện tử cho công ty không?',
+  },
+  {
+    query: 'có gửi hành lý sau khi trả phòng được không',
+    expected:
+      'Tôi có thể gửi hành lý tại khách sạn trước giờ nhận phòng hoặc sau khi trả phòng không?',
+  },
+  {
+    query: 'bạn bè đến thăm có được lên phòng không',
+    expected: 'Bạn bè hoặc người thân của tôi có thể lên thăm phòng không?',
+  },
+  {
+    query: 'trong phòng có két sắt không',
+    expected: 'Phòng khách sạn có két sắt an toàn không?',
+  },
+
+  // ── Không có đáp án: gần chủ đề khách sạn nhưng kho FAQ chưa có ──
   { query: 'từ sân bay về khách sạn bao xa', expected: null },
   { query: 'khách sạn có thang máy không', expected: null },
   { query: 'nếu làm vỡ đồ trong phòng thì đền bao nhiêu', expected: null },
   { query: 'thời tiết Đà Lạt tháng này thế nào', expected: null },
+
+  // ── Bổ sung 2026-12-03: 12 câu ngoài phạm vi THẬT (đã đối chiếu 91 FAQ) ──
+  // Thêm ở cuối để không đổi chỉ số (và dev/test) của các câu cũ; xen kẽ → 6 dev, 6 test.
+  { query: 'có cho thuê phòng theo giờ không', expected: null },
+  { query: 'phòng có bếp để tự nấu ăn không', expected: null },
+  { query: 'đặt nhiều lần có được tích điểm thành viên không', expected: null },
+  { query: 'phòng có bồn tắm không', expected: null },
+  { query: 'khách sạn có quầy bar hay rooftop không', expected: null },
+  { query: 'có sân chơi cho trẻ em không', expected: null },
+  { query: 'khách sạn có đổi ngoại tệ không', expected: null },
+  { query: 'gần đó có cây ATM không', expected: null },
+  { query: 'có xe lăn cho người khuyết tật không', expected: null },
+  { query: 'tivi trong phòng xem được Netflix không', expected: null },
+  { query: 'khách sạn có bác sĩ trực không', expected: null },
+  { query: 'có cho mượn ô dù khi trời mưa không', expected: null },
 ];

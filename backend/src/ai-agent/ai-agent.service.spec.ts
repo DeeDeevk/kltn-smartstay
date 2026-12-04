@@ -325,6 +325,42 @@ describe('AiAgentService', () => {
     ).resolves.toHaveLength(2);
   });
 
+  describe('getLatestConversation', () => {
+    const spyFindLatest = () =>
+      jest.spyOn(
+        service as unknown as {
+          findLatestConversationId: (u: string) => Promise<string | null>;
+        },
+        'findLatestConversationId',
+      );
+
+    it('khách vãng lai -> null, không truy vấn DB', async () => {
+      const spy = spyFindLatest();
+      await expect(service.getLatestConversation(null)).resolves.toBeNull();
+      expect(spy).not.toHaveBeenCalled();
+    });
+
+    it('user chưa từng chat -> null', async () => {
+      spyFindLatest().mockResolvedValue(null);
+      await expect(service.getLatestConversation(userId)).resolves.toBeNull();
+    });
+
+    it('user có hội thoại -> trả đúng conversationId kèm lịch sử', async () => {
+      llmProvider.chat.mockResolvedValue({
+        text: 'Dạ em chào anh/chị ạ.',
+        toolCalls: [],
+      } satisfies LlmChatResult);
+      const { conversationId } = await service.sendMessage(userId, {
+        message: 'Xin chào',
+      });
+      spyFindLatest().mockResolvedValue(conversationId);
+
+      const latest = await service.getLatestConversation(userId);
+      expect(latest?.conversationId).toBe(conversationId);
+      expect(latest?.messages).toHaveLength(2);
+    });
+  });
+
   it('luồng thiếu thông tin: agent hỏi lại thay vì gọi tool khi khách chưa cho đủ dữ liệu', async () => {
     llmProvider.chat.mockResolvedValueOnce({
       text: 'Dạ anh/chị vui lòng cho em biết ngày nhận phòng, ngày trả phòng và số lượng khách ạ.',
