@@ -9,6 +9,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Loader2,
+  Printer,
   QrCode,
   Sparkles,
   TriangleAlert,
@@ -16,10 +17,13 @@ import {
 } from 'lucide-react';
 import StatusPill from '../../booking/StatusPill';
 import ServiceSection from './ServiceSection';
+import InvoicePrint from './InvoicePrint';
+import { useAuth } from '../../../context/AuthContext';
 import { BOOKING_STATUS_STYLES } from '../../../utils/bookingStatusStyles';
 import formatCurrency from '../../../utils/formatCurrency';
 import formatDate from '../../../utils/formatDate';
 import getBookingCode from '../../../utils/bookingCode';
+import { VAT_RATE } from '../../../utils/vat';
 import {
   useGetCheckoutPreviewQuery,
   useGetServicesQuery,
@@ -66,9 +70,18 @@ function initials(name = '') {
 export default function AdminCheckoutPage() {
   const { roomId, bookingId } = useParams();
   const navigate = useNavigate();
+  // Nhân viên đang đăng nhập — in vào mục "Nhân viên lập" trên hoá đơn.
+  const { user } = useAuth();
 
-  const { data: preview, isLoading, error } =
-    useGetCheckoutPreviewQuery(bookingId);
+  // Phụ thu trả muộn do backend tính theo giờ hiện tại, nên tải lại số liệu mỗi khi mở
+  // trang và tự cập nhật mỗi 60 giây — VD mở trang lúc 11:55, qua 12:00 màn hình và hoá
+  // đơn in ra tự có phụ thu, khớp với số backend chốt lúc bấm Hoàn tất. Lần tải lại dùng
+  // isFetching (không phải isLoading) nên không nháy spinner, dịch vụ/tiền mặt đang nhập
+  // vẫn giữ nguyên.
+  const { data: preview, isLoading, error } = useGetCheckoutPreviewQuery(bookingId, {
+    refetchOnMountOrArgChange: true,
+    pollingInterval: 60_000,
+  });
   const { data: services = [] } = useGetServicesQuery();
   const [checkOut, { isLoading: submitting }] = useCheckOutMutation();
 
@@ -131,6 +144,16 @@ export default function AdminCheckoutPage() {
   const subtotal = totalAmount - invoice.vatAmount;
   const dueAmount = Math.max(0, totalAmount - invoice.paidAmount);
 
+  // Dịch vụ / minibar vừa chọn lúc trả phòng (chưa lưu) — đưa vào hoá đơn in, giá lấy
+  // đúng như newServicesSum để tổng trên bản in khớp cột "Tổng hợp chi phí".
+  const extraItems = Object.entries(selected).map(([serviceId, quantity]) => ({
+    serviceId,
+    name: servicesById[serviceId]?.name ?? 'Dịch vụ',
+    unit: servicesById[serviceId]?.unit,
+    quantity,
+    unitPrice: servicesById[serviceId]?.price ?? 0,
+  }));
+
   const cashReceived = VND_DENOMS.reduce(
     (sum, d) => sum + d * (cashCounts[d] || 0),
     0,
@@ -143,6 +166,9 @@ export default function AdminCheckoutPage() {
     dueAmount <= 0 ||
     (paymentMethod === 'CASH' && cashReceived >= dueAmount) ||
     (paymentMethod === 'PAYOS' && transferConfirmed);
+  // Số tiền lễ tân đã thu xong ngay tại quầy (đếm đủ tiền mặt / đã xác nhận chuyển khoản)
+  // — chỉ dùng để in hoá đơn: in sau khi thu thì có dòng "Thu khi trả phòng" và Còn lại = 0.
+  const collectedNow = paymentDone && dueAmount > 0 ? dueAmount : 0;
 
   const setCash = (denom, count) =>
     setCashCounts((prev) => ({ ...prev, [denom]: Math.max(0, count || 0) }));
@@ -167,7 +193,11 @@ export default function AdminCheckoutPage() {
           serviceId,
           quantity,
         })),
-        paymentMethod,
+        // Chỉ gửi phương thức khi thật sự thu thêm tiền. Không còn nợ thì ô chọn phương
+        // thức bị ẩn, state vẫn là mặc định 'CASH' — gửi lên sẽ khiến backend ghi đè
+        // phương thức gốc (VD khách đã trả đủ qua PayOS thành "Tiền mặt", in lại hoá đơn
+        // ghi sai). Bỏ trống thì backend giữ nguyên booking.paymentMethod.
+        paymentMethod: dueAmount > 0 ? paymentMethod : undefined,
         markPaid: true,
       }).unwrap();
       toast.success(
@@ -338,12 +368,27 @@ export default function AdminCheckoutPage() {
                 label="Dịch vụ / minibar"
                 value={formatCurrency(serviceTotal)}
               />
+              {/* Thiếu dòng này thì Tiền phòng + Dịch vụ không bằng Tạm tính khi có mã giảm giá */}
+              {invoice.discountAmount > 0 && (
+                <Row
+                  label={
+                    booking.promotion?.code
+                      ? `Giảm giá (${booking.promotion.code})`
+                      : 'Giảm giá'
+                  }
+                  value={`- ${formatCurrency(invoice.discountAmount)}`}
+                  tone="text-emerald-600"
+                />
+              )}
               <Row
                 label="Tạm tính"
                 value={formatCurrency(subtotal)}
                 bold
               />
-              <Row label="VAT (8%)" value={formatCurrency(invoice.vatAmount)} />
+              <Row
+                label={`VAT (${Math.round(VAT_RATE * 100)}%)`}
+                value={formatCurrency(invoice.vatAmount)}
+              />
               <div className="my-1 border-t border-gray-100" />
               <Row
                 label="Tổng chi phí"
@@ -424,6 +469,15 @@ export default function AdminCheckoutPage() {
           </section>
 
           <div>
+            {/* Luôn bật — in được cả trước khi thu tiền để khách xem lại chi phí */}
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+            >
+              <Printer size={16} />
+              In hoá đơn
+            </button>
             <button
               type="button"
               onClick={handleFinish}
@@ -446,6 +500,20 @@ export default function AdminCheckoutPage() {
           </div>
         </div>
       </div>
+
+      {/* Hoá đơn in: tự portal ra <body>, ẩn trên màn hình; khi in chỉ còn lại tờ hoá đơn */}
+      <InvoicePrint
+        booking={booking}
+        lateCheckout={lateCheckout}
+        invoice={invoice}
+        extraItems={extraItems}
+        serviceTotal={serviceTotal}
+        totalAmount={totalAmount}
+        dueAmount={dueAmount}
+        collectedAmount={collectedNow}
+        collectedMethod={paymentMethod}
+        staffName={user?.fullName || user?.name || ''}
+      />
     </div>
   );
 }

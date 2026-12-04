@@ -7,9 +7,12 @@ import {
   Loader2,
   LogIn,
   LogOut,
+  Printer,
   XCircle,
 } from 'lucide-react';
 import Modal from '../../common/Modal';
+import InvoicePrint from '../roomMap/InvoicePrint';
+import { useAuth } from '../../../context/AuthContext';
 import ImageLightbox from '../../common/ImageLightbox';
 import StatusPill from '../../booking/StatusPill';
 import AvailableRoomPicker from '../../booking/AvailableRoomPicker';
@@ -40,6 +43,8 @@ const REFUND_STATUS_META = {
 
 export default function BookingAdminDetailModal({ booking: bookingProp, onClose, onChanged }) {
   const navigate = useNavigate();
+  // Nhân viên đang đăng nhập — in vào mục "Nhân viên lập" khi in lại hoá đơn.
+  const { user } = useAuth();
   const [confirmBooking, { isLoading: confirming }] = useConfirmBookingMutation();
   const [cancelBooking, { isLoading: cancelling }] = useCancelBookingMutation();
   const [checkIn, { isLoading: checkingIn }] = useCheckInMutation();
@@ -92,6 +97,9 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
   const busy = confirming || cancelling || checkingIn;
   const canCancel =
     booking.status === 'PENDING' || booking.status === 'CONFIRMED';
+  // Chỉ in lại hoá đơn cho đơn đã trả phòng (số tiền đã chốt). Đơn đang lưu trú in ở
+  // trang Trả phòng vì còn phụ thu trả muộn / minibar phát sinh lúc trả phòng.
+  const canPrintInvoice = booking.status === 'CHECKED_OUT';
 
   const done = (msg) => {
     toast.success(msg);
@@ -320,6 +328,15 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
           Đóng
         </button>
 
+        {canPrintInvoice && (
+          <Action
+            icon={Printer}
+            tone="bg-blue-600 hover:bg-blue-700"
+            onClick={() => window.print()}
+          >
+            In hoá đơn
+          </Action>
+        )}
         {booking.status === 'CONFIRMED' && (
           <Action
             icon={LogIn}
@@ -389,6 +406,34 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
       </div>
     </Modal>
     <ImageLightbox src={lightboxSrc} onClose={() => setLightboxSrc(null)} />
+    {/* Hoá đơn in (ẩn trên màn hình) — chỉ mount khi modal đang mở, nên CSS in của nó
+        không ảnh hưởng lúc in trang danh sách đơn. Số liệu lấy thẳng từ đơn đã lưu, khớp
+        với khối tổng tiền đang hiển thị trong modal. */}
+    {bookingData && canPrintInvoice && (
+      <InvoicePrint
+        booking={booking}
+        lateCheckout={{
+          isLate: booking.lateNights > 0,
+          nights: booking.lateNights,
+          fee: booking.lateCheckoutFee,
+        }}
+        invoice={{
+          roomAmount: booking.roomAmount,
+          lateCheckoutFee: booking.lateCheckoutFee,
+          discountAmount: booking.discountAmount,
+          serviceAmount: booking.serviceAmount,
+          vatAmount: booking.vatAmount,
+          totalAmount: booking.totalAmount,
+          paidAmount: booking.paidAmount,
+          dueAmount: booking.dueAmount,
+        }}
+        serviceTotal={booking.serviceAmount}
+        totalAmount={booking.totalAmount}
+        dueAmount={booking.dueAmount}
+        reprint
+        staffName={user?.fullName || user?.name || ''}
+      />
+    )}
     </>
   );
 }
