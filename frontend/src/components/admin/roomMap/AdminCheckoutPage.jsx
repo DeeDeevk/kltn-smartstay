@@ -9,6 +9,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Loader2,
+  Printer,
   QrCode,
   Sparkles,
   TriangleAlert,
@@ -16,6 +17,8 @@ import {
 } from 'lucide-react';
 import StatusPill from '../../booking/StatusPill';
 import ServiceSection from './ServiceSection';
+import InvoicePrint from './InvoicePrint';
+import { useAuth } from '../../../context/AuthContext';
 import { BOOKING_STATUS_STYLES } from '../../../utils/bookingStatusStyles';
 import formatCurrency from '../../../utils/formatCurrency';
 import formatDate from '../../../utils/formatDate';
@@ -66,6 +69,8 @@ function initials(name = '') {
 export default function AdminCheckoutPage() {
   const { roomId, bookingId } = useParams();
   const navigate = useNavigate();
+  // Nhân viên đang đăng nhập — in vào mục "Nhân viên lập" trên hoá đơn.
+  const { user } = useAuth();
 
   const { data: preview, isLoading, error } =
     useGetCheckoutPreviewQuery(bookingId);
@@ -131,6 +136,20 @@ export default function AdminCheckoutPage() {
   const subtotal = totalAmount - invoice.vatAmount;
   const dueAmount = Math.max(0, totalAmount - invoice.paidAmount);
 
+  // Dịch vụ / minibar vừa chọn lúc trả phòng (chưa lưu) — đưa vào hoá đơn in, giá lấy
+  // đúng như newServicesSum để tổng trên bản in khớp cột "Tổng hợp chi phí".
+  const extraItems = Object.entries(selected).map(([serviceId, quantity]) => ({
+    serviceId,
+    name: servicesById[serviceId]?.name ?? 'Dịch vụ',
+    unit: servicesById[serviceId]?.unit,
+    quantity,
+    unitPrice: servicesById[serviceId]?.price ?? 0,
+  }));
+  // Còn nợ: in phương thức lễ tân đang chọn; đã trả đủ (ô chọn bị ẩn): in phương thức
+  // khách đã dùng khi đặt phòng.
+  const invoicePaymentMethod =
+    dueAmount > 0 ? paymentMethod : booking.paymentMethod;
+
   const cashReceived = VND_DENOMS.reduce(
     (sum, d) => sum + d * (cashCounts[d] || 0),
     0,
@@ -167,7 +186,11 @@ export default function AdminCheckoutPage() {
           serviceId,
           quantity,
         })),
-        paymentMethod,
+        // Chỉ gửi phương thức khi thật sự thu thêm tiền. Không còn nợ thì ô chọn phương
+        // thức bị ẩn, state vẫn là mặc định 'CASH' — gửi lên sẽ khiến backend ghi đè
+        // phương thức gốc (VD khách đã trả đủ qua PayOS thành "Tiền mặt", in lại hoá đơn
+        // ghi sai). Bỏ trống thì backend giữ nguyên booking.paymentMethod.
+        paymentMethod: dueAmount > 0 ? paymentMethod : undefined,
         markPaid: true,
       }).unwrap();
       toast.success(
@@ -424,6 +447,15 @@ export default function AdminCheckoutPage() {
           </section>
 
           <div>
+            {/* Luôn bật — in được cả trước khi thu tiền để khách xem lại chi phí */}
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+            >
+              <Printer size={16} />
+              In hoá đơn
+            </button>
             <button
               type="button"
               onClick={handleFinish}
@@ -446,6 +478,19 @@ export default function AdminCheckoutPage() {
           </div>
         </div>
       </div>
+
+      {/* Hoá đơn in: tự portal ra <body>, ẩn trên màn hình; khi in chỉ còn lại tờ hoá đơn */}
+      <InvoicePrint
+        booking={booking}
+        lateCheckout={lateCheckout}
+        invoice={invoice}
+        extraItems={extraItems}
+        serviceTotal={serviceTotal}
+        totalAmount={totalAmount}
+        dueAmount={dueAmount}
+        paymentMethod={invoicePaymentMethod}
+        staffName={user?.fullName || user?.name || ''}
+      />
     </div>
   );
 }
