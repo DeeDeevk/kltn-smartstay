@@ -23,6 +23,7 @@ import { BOOKING_STATUS_STYLES } from '../../../utils/bookingStatusStyles';
 import formatCurrency from '../../../utils/formatCurrency';
 import formatDate from '../../../utils/formatDate';
 import getBookingCode from '../../../utils/bookingCode';
+import { VAT_RATE } from '../../../utils/vat';
 import {
   useGetCheckoutPreviewQuery,
   useGetServicesQuery,
@@ -72,8 +73,15 @@ export default function AdminCheckoutPage() {
   // Nhân viên đang đăng nhập — in vào mục "Nhân viên lập" trên hoá đơn.
   const { user } = useAuth();
 
-  const { data: preview, isLoading, error } =
-    useGetCheckoutPreviewQuery(bookingId);
+  // Phụ thu trả muộn do backend tính theo giờ hiện tại, nên tải lại số liệu mỗi khi mở
+  // trang và tự cập nhật mỗi 60 giây — VD mở trang lúc 11:55, qua 12:00 màn hình và hoá
+  // đơn in ra tự có phụ thu, khớp với số backend chốt lúc bấm Hoàn tất. Lần tải lại dùng
+  // isFetching (không phải isLoading) nên không nháy spinner, dịch vụ/tiền mặt đang nhập
+  // vẫn giữ nguyên.
+  const { data: preview, isLoading, error } = useGetCheckoutPreviewQuery(bookingId, {
+    refetchOnMountOrArgChange: true,
+    pollingInterval: 60_000,
+  });
   const { data: services = [] } = useGetServicesQuery();
   const [checkOut, { isLoading: submitting }] = useCheckOutMutation();
 
@@ -145,10 +153,6 @@ export default function AdminCheckoutPage() {
     quantity,
     unitPrice: servicesById[serviceId]?.price ?? 0,
   }));
-  // Còn nợ: in phương thức lễ tân đang chọn; đã trả đủ (ô chọn bị ẩn): in phương thức
-  // khách đã dùng khi đặt phòng.
-  const invoicePaymentMethod =
-    dueAmount > 0 ? paymentMethod : booking.paymentMethod;
 
   const cashReceived = VND_DENOMS.reduce(
     (sum, d) => sum + d * (cashCounts[d] || 0),
@@ -162,6 +166,9 @@ export default function AdminCheckoutPage() {
     dueAmount <= 0 ||
     (paymentMethod === 'CASH' && cashReceived >= dueAmount) ||
     (paymentMethod === 'PAYOS' && transferConfirmed);
+  // Số tiền lễ tân đã thu xong ngay tại quầy (đếm đủ tiền mặt / đã xác nhận chuyển khoản)
+  // — chỉ dùng để in hoá đơn: in sau khi thu thì có dòng "Thu khi trả phòng" và Còn lại = 0.
+  const collectedNow = paymentDone && dueAmount > 0 ? dueAmount : 0;
 
   const setCash = (denom, count) =>
     setCashCounts((prev) => ({ ...prev, [denom]: Math.max(0, count || 0) }));
@@ -361,12 +368,27 @@ export default function AdminCheckoutPage() {
                 label="Dịch vụ / minibar"
                 value={formatCurrency(serviceTotal)}
               />
+              {/* Thiếu dòng này thì Tiền phòng + Dịch vụ không bằng Tạm tính khi có mã giảm giá */}
+              {invoice.discountAmount > 0 && (
+                <Row
+                  label={
+                    booking.promotion?.code
+                      ? `Giảm giá (${booking.promotion.code})`
+                      : 'Giảm giá'
+                  }
+                  value={`- ${formatCurrency(invoice.discountAmount)}`}
+                  tone="text-emerald-600"
+                />
+              )}
               <Row
                 label="Tạm tính"
                 value={formatCurrency(subtotal)}
                 bold
               />
-              <Row label="VAT (8%)" value={formatCurrency(invoice.vatAmount)} />
+              <Row
+                label={`VAT (${Math.round(VAT_RATE * 100)}%)`}
+                value={formatCurrency(invoice.vatAmount)}
+              />
               <div className="my-1 border-t border-gray-100" />
               <Row
                 label="Tổng chi phí"
@@ -488,7 +510,8 @@ export default function AdminCheckoutPage() {
         serviceTotal={serviceTotal}
         totalAmount={totalAmount}
         dueAmount={dueAmount}
-        paymentMethod={invoicePaymentMethod}
+        collectedAmount={collectedNow}
+        collectedMethod={paymentMethod}
         staffName={user?.fullName || user?.name || ''}
       />
     </div>

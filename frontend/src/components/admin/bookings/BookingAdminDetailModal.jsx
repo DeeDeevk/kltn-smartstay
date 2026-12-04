@@ -430,8 +430,7 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
         serviceTotal={booking.serviceAmount}
         totalAmount={booking.totalAmount}
         dueAmount={booking.dueAmount}
-        paymentMethod={booking.paymentMethod}
-        paidLabel="Đã thanh toán"
+        reprint
         staffName={user?.fullName || user?.name || ''}
       />
     )}
