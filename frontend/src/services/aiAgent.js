@@ -31,6 +31,11 @@ export const aiAgentApi = createApi({
         { type: "AiConversation", id: conversationId },
       ],
     }),
+    // Hội thoại gần nhất của tài khoản đang đăng nhập (dùng được trên mọi thiết bị).
+    // null/rỗng = user chưa từng chat.
+    getLatestAiConversation: builder.query({
+      query: () => ({ url: "/ai-agent/conversations/latest", method: "get" }),
+    }),
   }),
 });
 
@@ -38,4 +43,5 @@ export const {
   useSendAiMessageMutation,
   useGetAiHistoryQuery,
   useLazyGetAiHistoryQuery,
+  useLazyGetLatestAiConversationQuery,
 } = aiAgentApi;

@@ -307,6 +307,34 @@ export class AiAgentService {
     }));
   }
 
+  // Hội thoại gần nhất của tài khoản (xét theo tin nhắn mới nhất), để đăng nhập ở thiết
+  // bị khác vẫn mở lại được — localStorage chỉ nhớ trong 1 trình duyệt.
+  async getLatestConversation(userId: string | null) {
+    if (!userId) return null;
+    const conversationId = await this.findLatestConversationId(userId);
+    if (!conversationId) return null;
+    return {
+      conversationId,
+      messages: await this.getHistory(conversationId, userId),
+    };
+  }
+
+  // Xếp theo tin nhắn mới nhất, không theo AiConversation.updatedAt: cột đó chỉ đổi khi
+  // dòng hội thoại được save (VD lúc đề xuất đặt phòng), không phải mỗi lượt chat.
+  private async findLatestConversationId(
+    userId: string,
+  ): Promise<string | null> {
+    const row = await this.messageRepo
+      .createQueryBuilder('m')
+      .innerJoin('m.conversation', 'c')
+      .where('c.userId = :userId', { userId })
+      .orderBy('m.createdAt', 'DESC')
+      .select('c.conversationId', 'conversationId')
+      .limit(1)
+      .getRawOne<{ conversationId: string }>();
+    return row?.conversationId ?? null;
+  }
+
   private hideStaleProposal(
     m: AiMessage,
     activeProposalId: string | null,
