@@ -59,6 +59,7 @@ function countNights(checkInDate, checkOutDate) {
 // truyền vào để khớp tuyệt đối với số đang hiển thị trên màn hình, không tự tính lại:
 // - AdminCheckoutPage: số xem trước lúc trả phòng (gồm cả dịch vụ vừa chọn chưa lưu).
 // - BookingAdminDetailModal: in lại hoá đơn của đơn đã trả phòng, số lấy từ đơn đã lưu.
+// Còn nợ (chưa thu đủ) thì tiêu đề là "Phiếu tạm tính", thu đủ rồi mới là "Hoá đơn thanh toán".
 export default function InvoicePrint({
   booking,
   lateCheckout,
@@ -67,10 +68,13 @@ export default function InvoicePrint({
   serviceTotal,
   totalAmount,
   dueAmount,
-  paymentMethod,
+  // Số tiền lễ tân vừa thu lúc trả phòng (đã đếm đủ tiền mặt / đã xác nhận chuyển khoản)
+  // và phương thức thu — 0 nếu chưa thu. Phần đã trả trước dùng booking.paymentMethod.
+  collectedAmount = 0,
+  collectedMethod,
+  // true khi in lại hoá đơn của đơn đã trả phòng (từ trang Quản lý đặt phòng).
+  reprint = false,
   staffName = '',
-  // "Đã thanh toán trước" lúc trả phòng; in lại đơn đã trả phòng thì là "Đã thanh toán".
-  paidLabel = 'Đã thanh toán trước',
 }) {
   // Giờ in phải là lúc bấm in chứ không phải lúc mở trang: cập nhật ngay trong sự kiện
   // beforeprint (bắt cả nút "In hoá đơn" lẫn Ctrl+P), flushSync để DOM kịp đổi trước khi
@@ -131,10 +135,17 @@ export default function InvoicePrint({
   ];
 
   const roomCharge = invoice.roomAmount + invoice.lateCheckoutFee;
-  // Tạm tính = tổng các dòng trong bảng (trước giảm giá), để hoá đơn đọc liền mạch
-  // từ trên xuống: Tạm tính − Giảm giá + VAT = Tổng cộng.
+  // Cộng các dòng trong bảng (trước giảm giá), để hoá đơn đọc liền mạch từ trên xuống:
+  // Cộng tiền phòng & dịch vụ − Giảm giá + VAT = Tổng cộng.
   const subtotalBeforeDiscount = roomCharge + serviceTotal;
   const promoCode = booking.promotion?.code;
+  const hasDiscount = invoice.discountAmount > 0;
+
+  // Còn lại sau khi trừ cả phần vừa thu lúc trả phòng; còn nợ thì chỉ là phiếu tạm tính.
+  const remaining = Math.max(0, dueAmount - collectedAmount);
+  const isProvisional = remaining > 0;
+  const paidLabel = reprint ? 'Đã thanh toán' : 'Đã thanh toán trước';
+  const methodLabel = (method) => PAYMENT_METHOD_LABELS[method] ?? method;
 
   return createPortal(
     // data-invoice-print: mốc để PRINT_CSS giữ lại đúng khối này khi in.
@@ -157,8 +168,9 @@ export default function InvoicePrint({
           </div>
           <div className="shrink-0 text-right">
             <h1 className="text-[15pt] font-extrabold uppercase leading-tight tracking-[0.06em]">
-              Hoá đơn thanh toán
+              {isProvisional ? 'Phiếu tạm tính' : 'Hoá đơn thanh toán'}
             </h1>
+            {reprint && <p className="text-[8.5pt] italic text-gray-600">(Bản in lại)</p>}
             <dl className="mt-2 grid grid-cols-[auto_auto] justify-end gap-x-3 gap-y-0.5">
               <dt className="text-gray-600">Số hoá đơn</dt>
               <dd className="font-semibold tabular-nums">
@@ -243,11 +255,26 @@ export default function InvoicePrint({
           {/* Khối tổng: bên trái phương thức + số tiền bằng chữ, bên phải các dòng tổng */}
           <section className="mt-4 flex items-start justify-between gap-10 border-t border-black pt-3">
             <div className="min-w-0 flex-1 space-y-3">
+              {/* Ghi riêng từng khoản: trả trước bằng gì, thu lúc trả phòng bằng gì (khách có
+                  thể trả trước qua PayOS rồi trả phụ thu bằng tiền mặt). */}
               <div>
-                <SectionLabel>Phương thức thanh toán</SectionLabel>
-                <p className="mt-1 font-semibold">
-                  {PAYMENT_METHOD_LABELS[paymentMethod] ?? paymentMethod}
-                </p>
+                <SectionLabel>Thanh toán</SectionLabel>
+                <div className="mt-1 space-y-0.5">
+                  {invoice.paidAmount > 0 && (
+                    <p>
+                      {paidLabel}: <span className="font-semibold">{methodLabel(booking.paymentMethod)}</span>
+                    </p>
+                  )}
+                  {collectedAmount > 0 && (
+                    <p>
+                      Thu khi trả phòng:{' '}
+                      <span className="font-semibold">{methodLabel(collectedMethod)}</span>
+                    </p>
+                  )}
+                  {isProvisional && (
+                    <p className="font-semibold">Chưa thanh toán phần còn lại</p>
+                  )}
+                </div>
               </div>
               <div>
                 <SectionLabel>Tổng cộng bằng chữ</SectionLabel>
@@ -256,8 +283,11 @@ export default function InvoicePrint({
             </div>
 
             <dl className="flex w-[84mm] shrink-0 flex-col gap-1">
-              <TotalRow label="Tạm tính" value={formatCurrency(subtotalBeforeDiscount)} />
-              {invoice.discountAmount > 0 && (
+              <TotalRow
+                label="Cộng tiền phòng & dịch vụ"
+                value={formatCurrency(subtotalBeforeDiscount)}
+              />
+              {hasDiscount && (
                 <TotalRow
                   label={promoCode ? `Giảm giá (mã ${promoCode})` : 'Giảm giá'}
                   value={`− ${formatCurrency(invoice.discountAmount)}`}
@@ -267,7 +297,9 @@ export default function InvoicePrint({
                 label={
                   <>
                     VAT {vatPercent}%{' '}
-                    <span className="text-[8pt] text-gray-600">(tính trên tiền phòng)</span>
+                    <span className="text-[8pt] text-gray-600">
+                      {hasDiscount ? '(trên tiền phòng sau giảm giá)' : '(tính trên tiền phòng)'}
+                    </span>
                   </>
                 }
                 value={formatCurrency(invoice.vatAmount)}
@@ -280,10 +312,16 @@ export default function InvoicePrint({
                 label={paidLabel}
                 value={`− ${formatCurrency(invoice.paidAmount)}`}
               />
+              {collectedAmount > 0 && (
+                <TotalRow
+                  label="Thu khi trả phòng"
+                  value={`− ${formatCurrency(collectedAmount)}`}
+                />
+              )}
               <div className="mt-1 flex items-baseline justify-between border-[1.5px] border-black px-2.5 py-1.5">
                 <dt className="text-[10pt] font-bold uppercase tracking-[0.06em]">Còn lại</dt>
                 <dd className="text-[13pt] font-extrabold tabular-nums">
-                  {formatCurrency(dueAmount)}
+                  {formatCurrency(remaining)}
                 </dd>
               </div>
             </dl>
