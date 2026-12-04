@@ -178,7 +178,8 @@ export default function InvoicePrint({
               </dd>
               <dt className="text-gray-600">Ngày in</dt>
               <dd className="tabular-nums">{fmtDateTime(printedAt)}</dd>
-              <dt className="text-gray-600">Nhân viên lập</dt>
+              {/* In lại: người bấm in chưa chắc là người làm thủ tục trả phòng */}
+              <dt className="text-gray-600">{reprint ? 'Người in' : 'Nhân viên lập'}</dt>
               <dd>{staffName}</dd>
             </dl>
           </div>
@@ -262,7 +263,10 @@ export default function InvoicePrint({
                 <div className="mt-1 space-y-0.5">
                   {invoice.paidAmount > 0 && (
                     <p>
-                      {paidLabel}: <span className="font-semibold">{methodLabel(booking.paymentMethod)}</span>
+                      {/* In lại: đơn có thể trả bằng nhiều phương thức, nhưng booking.paymentMethod
+                          chỉ lưu phương thức của lần thu cuối cùng. */}
+                      {reprint ? 'Phương thức (lần thu cuối)' : paidLabel}:{' '}
+                      <span className="font-semibold">{methodLabel(booking.paymentMethod)}</span>
                     </p>
                   )}
                   {collectedAmount > 0 && (
@@ -330,7 +334,8 @@ export default function InvoicePrint({
           {/* Chữ ký */}
           <section className="mt-7 grid grid-cols-2 text-center">
             <SignatureBox title="Khách hàng" name={guest.fullName} />
-            <SignatureBox title="Nhân viên lễ tân" name={staffName} />
+            {/* In lại: để trống tên cho lễ tân ký tay, vì người in chưa chắc là người thu tiền */}
+            <SignatureBox title="Nhân viên lễ tân" name={reprint ? '' : staffName} />
           </section>
 
           <footer className="mt-6 border-t border-gray-400 pt-3 text-center">
