@@ -1,220 +1,411 @@
 {
   "model": "gemini-embedding-001",
   "faqCount": 91,
-  "evalCount": 106,
+  "evalCount": 118,
   "retrieval": {
     "dev": {
-      "n": 44,
-      "Hit@1 (%)": 88.6,
+      "n": 50,
+      "Hit@1 (%)": 90,
       "Hit@2 (%)": 100,
-      "MRR": 0.943
+      "MRR": 0.95
     },
     "test": {
-      "n": 44,
-      "Hit@1 (%)": 81.8,
-      "Hit@2 (%)": 97.7,
-      "MRR": 0.905
+      "n": 50,
+      "Hit@1 (%)": 82,
+      "Hit@2 (%)": 98,
+      "MRR": 0.907
     }
   },
-  "bestThreshold": 0.68,
+  "bestThreshold": 0.7,
   "devSweep": [
     {
       "threshold": 0.6,
-      "correctAnswer": 39,
+      "correctAnswer": 45,
       "wrongAnswer": 5,
       "falseReject": 0,
       "correctReject": 0,
       "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "accuracy (%)": 76.3
     },
     {
       "threshold": 0.61,
-      "correctAnswer": 39,
+      "correctAnswer": 45,
       "wrongAnswer": 5,
       "falseReject": 0,
       "correctReject": 0,
       "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "accuracy (%)": 76.3
     },
     {
       "threshold": 0.62,
-      "correctAnswer": 39,
+      "correctAnswer": 45,
       "wrongAnswer": 5,
       "falseReject": 0,
       "correctReject": 0,
       "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "accuracy (%)": 76.3
     },
     {
       "threshold": 0.63,
-      "correctAnswer": 39,
+      "correctAnswer": 45,
       "wrongAnswer": 5,
       "falseReject": 0,
       "correctReject": 0,
       "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "accuracy (%)": 76.3
     },
     {
       "threshold": 0.64,
-      "correctAnswer": 39,
+      "correctAnswer": 45,
       "wrongAnswer": 5,
       "falseReject": 0,
       "correctReject": 0,
       "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "accuracy (%)": 76.3
     },
     {
       "threshold": 0.65,
-      "correctAnswer": 39,
+      "correctAnswer": 45,
       "wrongAnswer": 5,
       "falseReject": 0,
       "correctReject": 0,
       "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "accuracy (%)": 76.3
+    },
+    {
+      "threshold": 0.66,
+      "correctAnswer": 45,
+      "wrongAnswer": 5,
+      "falseReject": 0,
+      "correctReject": 0,
+      "falseAccept": 9,
+      "accuracy (%)": 76.3
+    },
+    {
+      "threshold": 0.67,
+      "correctAnswer": 45,
+      "wrongAnswer": 5,
+      "falseReject": 0,
+      "correctReject": 2,
+      "falseAccept": 7,
+      "accuracy (%)": 79.7
+    },
+    {
+      "threshold": 0.68,
+      "correctAnswer": 45,
+      "wrongAnswer": 5,
+      "falseReject": 0,
+      "correctReject": 4,
+      "falseAccept": 5,
+      "accuracy (%)": 83.1
+    },
+    {
+      "threshold": 0.69,
+      "correctAnswer": 45,
+      "wrongAnswer": 5,
+      "falseReject": 0,
+      "correctReject": 4,
+      "falseAccept": 5,
+      "accuracy (%)": 83.1
+    },
+    {
+      "threshold": 0.7,
+      "correctAnswer": 44,
+      "wrongAnswer": 5,
+      "falseReject": 1,
+      "correctReject": 6,
+      "falseAccept": 3,
+      "accuracy (%)": 84.7
+    },
+    {
+      "threshold": 0.71,
+      "correctAnswer": 41,
+      "wrongAnswer": 5,
+      "falseReject": 4,
+      "correctReject": 7,
+      "falseAccept": 2,
+      "accuracy (%)": 81.4
+    },
+    {
+      "threshold": 0.72,
+      "correctAnswer": 40,
+      "wrongAnswer": 4,
+      "falseReject": 6,
+      "correctReject": 8,
+      "falseAccept": 1,
+      "accuracy (%)": 81.4
+    },
+    {
+      "threshold": 0.73,
+      "correctAnswer": 38,
+      "wrongAnswer": 2,
+      "falseReject": 10,
+      "correctReject": 8,
+      "falseAccept": 1,
+      "accuracy (%)": 78
+    },
+    {
+      "threshold": 0.74,
+      "correctAnswer": 33,
+      "wrongAnswer": 2,
+      "falseReject": 15,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 71.2
+    },
+    {
+      "threshold": 0.75,
+      "correctAnswer": 28,
+      "wrongAnswer": 2,
+      "falseReject": 20,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 62.7
+    },
+    {
+      "threshold": 0.76,
+      "correctAnswer": 24,
+      "wrongAnswer": 1,
+      "falseReject": 25,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 55.9
+    },
+    {
+      "threshold": 0.77,
+      "correctAnswer": 20,
+      "wrongAnswer": 1,
+      "falseReject": 29,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 49.2
+    },
+    {
+      "threshold": 0.78,
+      "correctAnswer": 17,
+      "wrongAnswer": 1,
+      "falseReject": 32,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 44.1
+    },
+    {
+      "threshold": 0.79,
+      "correctAnswer": 13,
+      "wrongAnswer": 1,
+      "falseReject": 36,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 37.3
+    },
+    {
+      "threshold": 0.8,
+      "correctAnswer": 10,
+      "wrongAnswer": 1,
+      "falseReject": 39,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 32.2
+    }
+  ],
+  "testAtBest": {
+    "threshold": 0.7,
+    "correctAnswer": 35,
+    "wrongAnswer": 8,
+    "falseReject": 7,
+    "correctReject": 8,
+    "falseAccept": 1,
+    "accuracy (%)": 72.9
+  },
+  "testSweep": [
+    {
+      "threshold": 0.6,
+      "correctAnswer": 41,
+      "wrongAnswer": 9,
+      "falseReject": 0,
+      "correctReject": 1,
+      "falseAccept": 8,
+      "accuracy (%)": 71.2
+    },
+    {
+      "threshold": 0.61,
+      "correctAnswer": 41,
+      "wrongAnswer": 9,
+      "falseReject": 0,
+      "correctReject": 2,
+      "falseAccept": 7,
+      "accuracy (%)": 72.9
+    },
+    {
+      "threshold": 0.62,
+      "correctAnswer": 40,
+      "wrongAnswer": 9,
+      "falseReject": 1,
+      "correctReject": 2,
+      "falseAccept": 7,
+      "accuracy (%)": 71.2
+    },
+    {
+      "threshold": 0.63,
+      "correctAnswer": 40,
+      "wrongAnswer": 9,
+      "falseReject": 1,
+      "correctReject": 2,
+      "falseAccept": 7,
+      "accuracy (%)": 71.2
+    },
+    {
+      "threshold": 0.64,
+      "correctAnswer": 40,
+      "wrongAnswer": 9,
+      "falseReject": 1,
+      "correctReject": 2,
+      "falseAccept": 7,
+      "accuracy (%)": 71.2
+    },
+    {
+      "threshold": 0.65,
+      "correctAnswer": 40,
+      "wrongAnswer": 9,
+      "falseReject": 1,
+      "correctReject": 3,
+      "falseAccept": 6,
+      "accuracy (%)": 72.9
     },
     {
       "threshold": 0.66,
       "correctAnswer": 39,
-      "wrongAnswer": 5,
-      "falseReject": 0,
-      "correctReject": 0,
-      "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "wrongAnswer": 8,
+      "falseReject": 3,
+      "correctReject": 3,
+      "falseAccept": 6,
+      "accuracy (%)": 71.2
     },
     {
       "threshold": 0.67,
       "correctAnswer": 39,
-      "wrongAnswer": 5,
-      "falseReject": 0,
-      "correctReject": 0,
-      "falseAccept": 9,
-      "accuracy (%)": 73.6
+      "wrongAnswer": 8,
+      "falseReject": 3,
+      "correctReject": 4,
+      "falseAccept": 5,
+      "accuracy (%)": 72.9
     },
     {
       "threshold": 0.68,
-      "correctAnswer": 39,
-      "wrongAnswer": 5,
-      "falseReject": 0,
-      "correctReject": 1,
-      "falseAccept": 8,
-      "accuracy (%)": 75.5
+      "correctAnswer": 37,
+      "wrongAnswer": 8,
+      "falseReject": 5,
+      "correctReject": 6,
+      "falseAccept": 3,
+      "accuracy (%)": 72.9
     },
     {
       "threshold": 0.69,
-      "correctAnswer": 39,
-      "wrongAnswer": 5,
-      "falseReject": 0,
-      "correctReject": 1,
-      "falseAccept": 8,
-      "accuracy (%)": 75.5
+      "correctAnswer": 37,
+      "wrongAnswer": 8,
+      "falseReject": 5,
+      "correctReject": 7,
+      "falseAccept": 2,
+      "accuracy (%)": 74.6
     },
     {
       "threshold": 0.7,
-      "correctAnswer": 38,
-      "wrongAnswer": 5,
-      "falseReject": 1,
-      "correctReject": 1,
-      "falseAccept": 8,
-      "accuracy (%)": 73.6
+      "correctAnswer": 35,
+      "wrongAnswer": 8,
+      "falseReject": 7,
+      "correctReject": 8,
+      "falseAccept": 1,
+      "accuracy (%)": 72.9
     },
     {
       "threshold": 0.71,
-      "correctAnswer": 36,
-      "wrongAnswer": 5,
-      "falseReject": 3,
-      "correctReject": 2,
-      "falseAccept": 7,
-      "accuracy (%)": 71.7
+      "correctAnswer": 34,
+      "wrongAnswer": 8,
+      "falseReject": 8,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 72.9
     },
     {
       "threshold": 0.72,
-      "correctAnswer": 35,
-      "wrongAnswer": 4,
-      "falseReject": 5,
-      "correctReject": 3,
-      "falseAccept": 6,
-      "accuracy (%)": 71.7
+      "correctAnswer": 32,
+      "wrongAnswer": 7,
+      "falseReject": 11,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 69.5
     },
     {
       "threshold": 0.73,
-      "correctAnswer": 34,
-      "wrongAnswer": 2,
-      "falseReject": 8,
-      "correctReject": 4,
-      "falseAccept": 5,
-      "accuracy (%)": 71.7
+      "correctAnswer": 27,
+      "wrongAnswer": 7,
+      "falseReject": 16,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 61
     },
     {
       "threshold": 0.74,
-      "correctAnswer": 30,
-      "wrongAnswer": 2,
-      "falseReject": 12,
-      "correctReject": 6,
-      "falseAccept": 3,
-      "accuracy (%)": 67.9
+      "correctAnswer": 26,
+      "wrongAnswer": 7,
+      "falseReject": 17,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 59.3
     },
     {
       "threshold": 0.75,
-      "correctAnswer": 25,
-      "wrongAnswer": 2,
-      "falseReject": 17,
-      "correctReject": 6,
-      "falseAccept": 3,
-      "accuracy (%)": 58.5
+      "correctAnswer": 23,
+      "wrongAnswer": 5,
+      "falseReject": 22,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 54.2
     },
     {
       "threshold": 0.76,
-      "correctAnswer": 21,
-      "wrongAnswer": 1,
-      "falseReject": 22,
-      "correctReject": 6,
-      "falseAccept": 3,
-      "accuracy (%)": 50.9
+      "correctAnswer": 22,
+      "wrongAnswer": 3,
+      "falseReject": 25,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 52.5
     },
     {
       "threshold": 0.77,
-      "correctAnswer": 17,
-      "wrongAnswer": 1,
-      "falseReject": 26,
-      "correctReject": 6,
-      "falseAccept": 3,
-      "accuracy (%)": 43.4
+      "correctAnswer": 18,
+      "wrongAnswer": 2,
+      "falseReject": 30,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 45.8
     },
     {
       "threshold": 0.78,
-      "correctAnswer": 14,
-      "wrongAnswer": 1,
-      "falseReject": 29,
-      "correctReject": 6,
-      "falseAccept": 3,
-      "accuracy (%)": 37.7
+      "correctAnswer": 15,
+      "wrongAnswer": 2,
+      "falseReject": 33,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 40.7
     },
     {
       "threshold": 0.79,
-      "correctAnswer": 10,
-      "wrongAnswer": 1,
-      "falseReject": 33,
-      "correctReject": 6,
-      "falseAccept": 3,
-      "accuracy (%)": 30.2
+      "correctAnswer": 12,
+      "wrongAnswer": 0,
+      "falseReject": 38,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 35.6
     },
     {
       "threshold": 0.8,
-      "correctAnswer": 7,
-      "wrongAnswer": 1,
-      "falseReject": 36,
-      "correctReject": 6,
-      "falseAccept": 3,
-      "accuracy (%)": 24.5
+      "correctAnswer": 10,
+      "wrongAnswer": 0,
+      "falseReject": 40,
+      "correctReject": 9,
+      "falseAccept": 0,
+      "accuracy (%)": 32.2
     }
-  ],
-  "testAtBest": {
-    "threshold": 0.68,
-    "correctAnswer": 32,
-    "wrongAnswer": 7,
-    "falseReject": 5,
-    "correctReject": 1,
-    "falseAccept": 8,
-    "accuracy (%)": 62.3
-  }
+  ]
 }

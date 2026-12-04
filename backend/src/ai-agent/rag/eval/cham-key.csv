@@ -1,0 +1,160 @@
+﻿Mã,Lượt,ID câu,Có đáp án,Công cụ đã gọi,Query LLM điền,Điểm top-1,lowConfidence,Số vòng,Hết vòng
+A001,1,Q55,có,get_policy,link thanh toán dùng được bao nhiêu phút,0.7764,FALSE,2,FALSE
+A002,3,Q11,có,get_policy,tôi có thể đặt phòng cho người khác không,0.8456,FALSE,2,FALSE
+A003,2,Q103,không,get_policy,khách sạn có thang máy không,0.691,FALSE,2,FALSE
+A004,3,Q55,có,get_policy,link thanh toán dùng được bao nhiêu phút thời gian hiệu lực,0.7833,FALSE,2,FALSE
+A005,3,Q83,có,,,,,1,FALSE
+A006,3,Q85,có,,,,,1,FALSE
+A007,3,Q67,có,get_policy,cách tính tiền giảm của voucher,0.734,FALSE,2,FALSE
+A008,1,Q77,có,get_policy,thuế có áp dụng cho tiền dịch vụ không,0.725,FALSE,2,FALSE
+A009,2,Q85,có,,,,,1,FALSE
+A010,3,Q79,có,get_policy,đăng ký tài khoản cần những gì,0.7502,FALSE,2,FALSE
+A011,2,Q73,có,get_policy,dịch vụ giặt ủi,0.7231,FALSE,2,FALSE
+A012,1,Q3,có,,,,,1,FALSE
+A013,1,Q45,có,get_policy,trả phòng trễ có phát sinh chi phí gì không,0.8256,FALSE,2,FALSE
+A014,2,Q29,có,get_policy,cancel booking co mat phi ko,0.7288,FALSE,2,FALSE
+A015,2,Q27,có,,,,,1,FALSE
+A016,3,Q49,có,get_policy,giá phòng có cộng thêm VAT không,0.8429,FALSE,2,FALSE
+A017,1,Q41,có,get_policy,check in can dua ma gi cho le tan,0.6998,FALSE,2,FALSE
+A018,2,Q7,có,,,,,1,FALSE
+A019,1,Q65,có,get_policy,áp dụng nhiều voucher mã giảm giá cho một booking,0.779,FALSE,2,FALSE
+A020,2,Q47,có,get_policy,phương thức thanh toán thanh toán bằng thẻ chuyển khoản,0.7244,FALSE,2,FALSE
+A021,2,Q35,có,get_policy,đổi phòng nâng hạng từ standard lên deluxe được không phí chính sách,0.705,FALSE,2,FALSE
+A022,3,Q101,không,get_policy,trong phòng có két sắt không,0.8153,FALSE,2,FALSE
+A023,2,Q41,có,get_policy,check in can dua ma gi cho le tan,0.6998,FALSE,2,FALSE
+A024,1,Q15,có,get_policy,sức chứa tối đa của 1 phòng là bao nhiêu người,0.8081,FALSE,2,FALSE
+A025,1,Q83,có,,,,,1,FALSE
+A026,2,Q9,có,get_policy,có bắt buộc phải tạo tài khoản không,0.7581,FALSE,2,FALSE
+A027,2,Q101,không,get_policy,trong phòng có két sắt không,0.8153,FALSE,2,FALSE
+A028,1,Q73,có,get_policy,dịch vụ giặt ủi,0.7231,FALSE,2,FALSE
+A029,2,Q97,không,get_policy,phòng gym,0.7373,FALSE,2,FALSE
+A030,2,Q105,không,,,,,1,FALSE
+A031,3,Q53,có,get_policy,cach chuyen khoan qua payos,0.761,FALSE,2,FALSE
+A032,3,Q5,có,get_policy,"trả phòng lúc 3h chiều có được không, quy định trả phòng trễ, phí trả phòng muộn",0.8025,FALSE,2,FALSE
+A033,3,Q93,không,get_policy,có chỗ đậu xe ô tô không,0.8014,FALSE,2,FALSE
+A034,1,Q37,có,get_policy,giờ check in nhận phòng,0.7851,FALSE,2,FALSE
+A035,3,Q95,không,get_policy,trẻ em dưới 6 tuổi có tính tiền không quy định chính sách trẻ em,0.7706,FALSE,2,FALSE
+A036,3,Q99,không,get_policy,có gửi hành lý sau khi trả phòng được không,0.8043,FALSE,2,FALSE
+A037,2,Q71,có,get_policy,cho thuê xe máy spa dịch vụ khách sạn,0.7856,FALSE,2,FALSE
+A038,2,Q49,có,get_policy,giá phòng có cộng thêm VAT không,0.8429,FALSE,2,FALSE
+A039,3,Q97,không,get_policy,khách sạn có phòng gym không,0.7969,FALSE,2,FALSE
+A040,1,Q97,không,get_policy,khách sạn có phòng gym không,0.7969,FALSE,2,FALSE
+A041,1,Q19,có,get_policy,tiền phòng sẽ tính ra sao,0.814,FALSE,2,FALSE
+A042,1,Q43,có,search_rooms,,,,2,FALSE
+A043,3,Q15,có,get_policy,một phòng ở nhiều nhất bao nhiêu người,0.8183,FALSE,2,FALSE
+A044,1,Q63,có,get_promotions|get_policy,sử dụng voucher mã giảm giá như thế nào,0.7288,FALSE,3,FALSE
+A045,3,Q29,có,get_policy,chính sách huỷ phòng có mất phí không,0.8073,FALSE,2,FALSE
+A046,3,Q103,không,get_policy,khách sạn có thang máy không,0.691,FALSE,2,FALSE
+A047,3,Q27,có,,,,,1,FALSE
+A048,1,Q5,có,get_policy,trả phòng lúc 3h chiều có bị tính phí không,0.7826,FALSE,2,FALSE
+A049,2,Q83,có,,,,,1,FALSE
+A050,2,Q67,có,get_policy,cách tính tiền giảm của voucher,0.734,FALSE,2,FALSE
+A051,2,Q33,có,get_policy,hoàn tiền khi hủy đơn,0.7534,FALSE,2,FALSE
+A052,3,Q75,có,get_policy,đồ ăn trong minibar tính tiền thế nào,0.8102,FALSE,2,FALSE
+A053,3,Q17,có,get_policy,số phòng hoặc tầng cụ thể có được chọn không,0.8121,FALSE,2,FALSE
+A054,2,Q79,có,get_policy,dang ky tai khoan can nhung gi,0.7275,FALSE,2,FALSE
+A055,3,Q39,có,get_policy,early check-in,0.7195,FALSE,2,FALSE
+A056,1,Q47,có,get_policy,phương thức thanh toán có chấp nhận thẻ hay chuyển khoản không,0.7437,FALSE,2,FALSE
+A057,1,Q61,có,get_promotions,,,,2,FALSE
+A058,3,Q47,có,get_policy,phương thức thanh toán có chấp nhận thẻ hay chuyển khoản không,0.7437,FALSE,2,FALSE
+A059,2,Q77,có,get_policy,thuế có áp dụng cho tiền dịch vụ không,0.725,FALSE,2,FALSE
+A060,3,Q65,có,get_policy,áp dụng nhiều voucher mã giảm giá cho một booking có được không,0.7955,FALSE,2,FALSE
+A061,3,Q37,có,get_policy,giờ check in,0.7721,FALSE,2,FALSE
+A062,2,Q39,có,get_policy,early check-in,0.7195,FALSE,2,FALSE
+A063,2,Q11,có,get_policy,tôi có thể đặt phòng cho người khác không,0.8456,FALSE,2,FALSE
+A064,1,Q85,có,,,,,1,FALSE
+A065,3,Q1,có,get_policy,checkout muộn nhất lúc nào,0.7938,FALSE,2,FALSE
+A066,1,Q13,có,,,,,1,FALSE
+A067,3,Q9,có,get_policy,có bắt buộc phải tạo tài khoản không,0.7581,FALSE,2,FALSE
+A068,1,Q35,có,search_rooms|search_rooms|get_policy,"đổi phòng như thế nào, nâng cấp phòng",0.7406,FALSE,4,FALSE
+A069,2,Q95,không,get_policy,trẻ em dưới 6 tuổi có tính tiền không quy định chính sách trẻ em,0.7706,FALSE,2,FALSE
+A070,3,Q41,có,get_policy,check in cần đưa mã gì cho lễ tân,0.8035,FALSE,2,FALSE
+A071,2,Q25,có,list_bookings_by_date,,,,2,FALSE
+A072,1,Q21,có,get_policy,đơn đặt phòng có những trạng thái gì,0.8294,FALSE,2,FALSE
+A073,1,Q39,có,get_policy,early check-in,0.7195,FALSE,2,FALSE
+A074,2,Q51,có,get_policy,chọn thanh toán tiền mặt cash có phải trả trước không,0.8312,FALSE,2,FALSE
+A075,2,Q5,có,get_policy,"trả phòng lúc 3h chiều có được không, chính sách trả phòng trễ, phí trả phòng muộn",0.8004,FALSE,2,FALSE
+A076,2,Q99,không,get_policy,có gửi hành lý sau khi trả phòng được không,0.8043,FALSE,2,FALSE
+A077,2,Q59,có,get_policy,có đổi cách thanh toán sau khi book được không,0.821,FALSE,2,FALSE
+A078,3,Q91,không,get_nearby_places|get_local_highlights,,,,2,FALSE
+A079,3,Q31,có,get_policy,"hủy đơn thế nào, chính sách hủy phòng",0.8062,FALSE,2,FALSE
+A080,2,Q55,có,get_policy,link thanh toán dùng được bao nhiêu phút,0.7764,FALSE,2,FALSE
+A081,3,Q73,có,get_policy,dịch vụ giặt ủi,0.7231,FALSE,2,FALSE
+A082,3,Q25,có,list_bookings_by_date,,,,2,FALSE
+A083,2,Q63,có,get_promotions|get_policy,voucher áp dụng thế nào,0.7201,FALSE,3,FALSE
+A084,3,Q61,có,get_promotions,,,,2,FALSE
+A085,3,Q89,không,get_policy,hút thuốc trong phòng có được không,0.8043,FALSE,2,FALSE
+A086,3,Q21,có,get_policy,trạng thái đơn đặt phòng gồm những gì,0.8191,FALSE,2,FALSE
+A087,2,Q3,có,,,,,1,FALSE
+A088,1,Q91,không,get_nearby_places|get_local_highlights,,,,2,FALSE
+A089,3,Q35,có,search_rooms|search_rooms,,,,3,FALSE
+A090,3,Q59,có,get_policy,đổi phương thức thanh toán sau khi đặt phòng,0.8306,FALSE,2,FALSE
+A091,3,Q71,có,get_policy,cho thuê xe máy spa dịch vụ khách sạn,0.7856,FALSE,2,FALSE
+A092,3,Q105,không,,,,,1,FALSE
+A093,2,Q13,có,,,,,1,FALSE
+A094,3,Q23,có,get_policy,đơn chờ xác nhận bao lâu thì được xác nhận,0.768,FALSE,2,FALSE
+A095,3,Q43,có,search_rooms,,,,2,FALSE
+A096,2,Q91,không,get_nearby_places|get_local_highlights,,,,2,FALSE
+A097,1,Q75,có,get_policy,đồ ăn trong minibar tính tiền thế nào,0.8102,FALSE,2,FALSE
+A098,3,Q69,có,get_policy,voucher bị lỗi nguyên nhân,0.715,FALSE,2,FALSE
+A099,1,Q7,có,,,,,1,FALSE
+A100,2,Q61,có,get_promotions,,,,2,FALSE
+A101,3,Q13,có,,,,,1,FALSE
+A102,1,Q31,có,get_policy,"hủy đơn thế nào, chính sách hủy phòng",0.8062,FALSE,2,FALSE
+A103,1,Q79,có,get_policy,dang ky tai khoan can nhung gi,0.7275,FALSE,2,FALSE
+A104,1,Q69,có,get_policy,voucher lỗi mã giảm giá không áp dụng được,0.7486,FALSE,2,FALSE
+A105,2,Q23,có,get_policy,Đơn chờ xác nhận của tôi bao lâu mới được xác nhận,0.77,FALSE,2,FALSE
+A106,2,Q19,có,get_policy,tiền phòng được tính ra sao,0.8234,FALSE,2,FALSE
+A107,3,Q51,có,get_policy,thanh toán tiền mặt cash có phải trả trước không cọc,0.8194,FALSE,2,FALSE
+A108,1,Q71,có,get_policy,thuê xe máy hoặc spa,0.7515,FALSE,2,FALSE
+A109,2,Q53,có,get_policy,cách chuyển khoản payos thanh toán đặt phòng,0.8296,FALSE,2,FALSE
+A110,2,Q75,có,get_policy,đồ ăn trong minibar tính tiền thế nào,0.8102,FALSE,2,FALSE
+A111,2,Q37,có,get_policy,giờ check in nhận phòng,0.7851,FALSE,2,FALSE
+A112,2,Q69,có,get_policy,voucher bị lỗi vì sao,0.7216,FALSE,2,FALSE
+A113,3,Q77,có,get_policy,thuế có áp dụng cho tiền dịch vụ không,0.725,FALSE,2,FALSE
+A114,1,Q29,có,get_policy,chính sách hủy phòng có mất phí không,0.8065,FALSE,2,FALSE
+A115,2,Q57,có,get_policy,đã thanh toán nhưng hệ thống chưa ghi nhận xử lý thế nào,0.7535,FALSE,2,FALSE
+A116,1,Q11,có,get_policy,tôi có thể đặt phòng cho người khác không,0.8457,FALSE,2,FALSE
+A117,2,Q31,có,get_policy,"hủy đơn đặt phòng như thế nào, chính sách hủy phòng",0.7952,FALSE,2,FALSE
+A118,2,Q65,có,get_policy,áp nhiều voucher cho một booking được ko,0.7716,FALSE,2,FALSE
+A119,2,Q89,không,get_policy,được hút thuốc trong phòng không,0.8182,FALSE,2,FALSE
+A120,3,Q57,có,get_policy,thanh toán nhưng hệ thống chưa ghi nhận hoặc lỗi thanh toán,0.7313,FALSE,2,FALSE
+A121,1,Q33,có,get_policy,hoàn tiền khi hủy đơn,0.7534,FALSE,2,FALSE
+A122,2,Q93,không,get_policy,chỗ đậu xe ô tô bãi đỗ xe,0.7512,FALSE,2,FALSE
+A123,1,Q89,không,get_policy,hút thuốc trong phòng có được phép không,0.8172,FALSE,2,FALSE
+A124,3,Q87,có,,,,,1,FALSE
+A125,1,Q17,có,get_policy,chọn số phòng hoặc tầng cụ thể,0.7994,FALSE,2,FALSE
+A126,2,Q21,có,get_policy,đơn đặt phòng có những trạng thái gì,0.8294,FALSE,2,FALSE
+A127,1,Q101,không,get_policy,trong phòng có két sắt không,0.8153,FALSE,2,FALSE
+A128,1,Q103,không,get_policy,khách sạn có thang máy không,0.691,FALSE,2,FALSE
+A129,2,Q43,có,search_rooms|search_rooms,,,,3,FALSE
+A130,2,Q15,có,get_policy,1 phòng ở tối đa bao nhiêu người sức chứa phòng,0.8235,FALSE,2,FALSE
+A131,3,Q45,có,get_policy,trả phòng trễ có phát sinh chi phí gì không,0.8256,FALSE,2,FALSE
+A132,1,Q95,không,get_policy,trẻ em dưới 6 tuổi có tính tiền không quy định trẻ em phụ thu,0.7827,FALSE,2,FALSE
+A133,1,Q57,có,get_policy,đã thanh toán nhưng hệ thống chưa ghi nhận xử lý thế nào,0.7535,FALSE,2,FALSE
+A134,1,Q1,có,get_policy,thời gian trả phòng muộn nhất chính sách phụ phí checkout muộn,0.7883,FALSE,2,FALSE
+A135,3,Q81,có,,,,,1,FALSE
+A136,1,Q51,có,get_policy,chọn cash có phải trả trước không,0.7744,FALSE,2,FALSE
+A137,1,Q67,có,get_policy,cách tính tiền giảm của voucher,0.734,FALSE,2,FALSE
+A138,1,Q59,có,get_policy,đổi cách thanh toán sau khi book,0.807,FALSE,2,FALSE
+A139,1,Q25,có,list_bookings_by_date,,,,2,FALSE
+A140,2,Q87,có,,,,,1,FALSE
+A141,2,Q17,có,get_policy,có được chọn số phòng hoặc tầng cụ thể không,0.8314,FALSE,2,FALSE
+A142,1,Q49,có,get_policy,giá phòng có cộng thêm VAT không,0.8429,FALSE,2,FALSE
+A143,3,Q19,có,get_policy,tiền phòng sẽ tính ra sao,0.814,FALSE,2,FALSE
+A144,3,Q3,có,,,,,1,FALSE
+A145,3,Q7,có,,,,,1,FALSE
+A146,1,Q87,có,,,,,1,FALSE
+A147,1,Q99,không,get_policy,gửi hành lý sau khi trả phòng,0.7942,FALSE,2,FALSE
+A148,1,Q105,không,,,,,1,FALSE
+A149,1,Q81,có,,,,,1,FALSE
+A150,2,Q45,có,get_policy,trả phòng trễ có bị tính phí không chính sách trả phòng,0.8221,FALSE,2,FALSE
+A151,3,Q63,có,get_promotions|get_policy,cách áp dụng voucher mã giảm giá,0.7327,FALSE,3,FALSE
+A152,2,Q1,có,get_policy,"trả phòng muộn lúc mấy giờ, chính sách checkout muộn, phụ phí trả phòng trễ",0.7896,FALSE,2,FALSE
+A153,2,Q81,có,,,,,1,FALSE
+A154,1,Q9,có,get_policy,có bắt buộc phải tạo tài khoản không khi đặt phòng,0.8448,FALSE,2,FALSE
+A155,1,Q27,có,,,,,1,FALSE
+A156,1,Q53,có,get_policy,hướng dẫn thanh toán chuyển khoản qua PayOS,0.8147,FALSE,2,FALSE
+A157,3,Q33,có,get_policy,chính sách hoàn tiền khi hủy đơn,0.7487,FALSE,2,FALSE
+A158,1,Q93,không,get_policy,có chỗ đậu xe ô tô không,0.8014,FALSE,2,FALSE
+A159,1,Q23,có,get_policy,Đơn chờ xác nhận của tôi bao lâu mới được xác nhận,0.77,FALSE,2,FALSE
