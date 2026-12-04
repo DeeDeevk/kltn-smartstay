@@ -223,6 +223,8 @@ async function run() {
         bestThreshold: best.threshold,
         devSweep,
         testAtBest,
+        // Chỉ để báo cáo kết quả test tại ngưỡng đang chạy thật (không dùng để chọn ngưỡng).
+        testSweep: sweep(test),
       },
       null,
       2,

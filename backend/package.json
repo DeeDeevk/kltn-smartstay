@@ -27,6 +27,7 @@
     "rooms:rename": "ts-node -r tsconfig-paths/register src/database/rename-rooms.ts",
     "eval:rag": "ts-node -r tsconfig-paths/register src/ai-agent/rag/eval/evaluate-rag.ts",
     "eval:tools": "ts-node -r tsconfig-paths/register src/ai-agent/rag/eval/evaluate-tools.ts",
+    "eval:answers": "ts-node -r tsconfig-paths/register src/ai-agent/rag/eval/evaluate-answers.ts",
     "migration:generate": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d src/data-source.ts",
     "migration:run": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
     "migration:revert": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d src/data-source.ts",
