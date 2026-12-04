@@ -67,7 +67,7 @@ export default function FilterSidebar({
   };
 
   return (
-    <div className="bg-white p-5 rounded-xl border border-gray-200 sticky top-24 shadow-sm space-y-8">
+    <div className="bg-white p-5 rounded-xl border border-gray-200 lg:sticky lg:top-24 lg:self-start shadow-sm space-y-8">
       <div className="flex items-center justify-between">
         <h3 className="font-bold text-lg flex items-center gap-2">
           <Filter size={20} className="text-blue-600" /> {t('search.filter.title')}

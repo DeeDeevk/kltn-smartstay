@@ -1,4 +1,9 @@
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+} from '@nestjs/common';
+import { RoomStatus } from '../common/enums/room-status.enum';
 import { Repository } from 'typeorm';
 import { BookingService } from './booking.service';
 import { Booking } from './entities/booking.entity';
@@ -11,15 +16,18 @@ import { PaymentTransactionService } from '../cash-ledger/payment-transaction.se
 import { NotificationService } from '../notifications/notification.service';
 import { RefundRequestService } from '../refund-requests/refund-request.service';
 import { UserService } from '../users/user.service';
+import { ServiceService } from '../services/service.service';
 
-// Chỉ test markPaidByOrderCode(), findById() và cancel() — các hàm có đổi hành vi trong
-// KAN-117/KAN-121/kiểm tra ca làm khi huỷ đơn. Các dependency khác của BookingService
+// Chỉ test markPaidByOrderCode(), findById(), cancel() và addService() — các hàm có đổi
+// hành vi trong KAN-117/KAN-121/kiểm tra ca làm. Các dependency khác của BookingService
 // không được những hàm này gọi tới, nên chỉ cần stub rỗng để constructor không ném lỗi.
 function buildService(overrides?: {
   booking?: Partial<Booking> | null;
   refundRequestByBookingId?: Record<string, unknown> | null;
   // true (mặc định) = nhân viên đang trong ca, assertOnDuty() không ném lỗi.
   shiftOnDuty?: boolean;
+  // Dịch vụ đang bán mà findActiveByIds() trả về (mặc định rỗng).
+  activeServices?: { serviceId: string; name: string; price: number }[];
 }) {
   const booking: Booking | null =
     overrides?.booking === undefined
@@ -41,6 +49,8 @@ function buildService(overrides?: {
 
   const bookingSave = jest.fn((x: Booking) => Promise.resolve(x));
   const bookingFindOne = jest.fn().mockResolvedValue(booking);
+  const itemSave = jest.fn((x: unknown) => Promise.resolve(x));
+  const itemCreate = jest.fn((x: unknown) => x);
   // cancel()/markPaidByOrderCode() chạy trong 1 transaction (manager.transaction) —
   // giả lập manager chạy callback NGAY (không thật sự mở transaction DB), trả cùng
   // các mock save/findOne ở trên cho Booking để assertion trên bookingSave vẫn đúng
@@ -54,7 +64,7 @@ function buildService(overrides?: {
           getRepository: (entity: unknown) =>
             entity === Booking
               ? { save: bookingSave, findOne: bookingFindOne }
-              : { save: jest.fn((x: unknown) => Promise.resolve(x)) },
+              : { save: itemSave, create: itemCreate },
         }),
       ),
     },
@@ -68,6 +78,9 @@ function buildService(overrides?: {
   const realtimeGateway = {
     emitBookingPaid: jest.fn(),
     emitBookingUpdatedForCustomer: jest.fn(),
+    emitBookingCancelled: jest.fn(),
+    emitRoomStatusChanged: jest.fn(),
+    emitBookingServicesChanged: jest.fn(),
   } as unknown as RealtimeGateway;
 
   const notifyAdmins = jest.fn().mockResolvedValue(undefined);
@@ -112,13 +125,19 @@ function buildService(overrides?: {
     assertOnDuty,
   } as unknown as ShiftAssignmentService;
 
+  // addService()/checkOut() gọi findActiveByIds() để kiểm tra dịch vụ còn bán và lấy đơn giá.
+  const findActiveByIds = jest
+    .fn()
+    .mockResolvedValue(overrides?.activeServices ?? []);
+  const serviceService = { findActiveByIds } as unknown as ServiceService;
+
   const service = new BookingService(
     bookingRepo,
     {} as never, // bookingServiceItemRepo
     {} as never, // roomRepo
     {} as never, // redisClient
     {} as never, // roomTypeService
-    {} as never, // serviceService
+    serviceService,
     {} as never, // promotionService
     {} as never, // userService
     realtimeGateway,
@@ -139,6 +158,8 @@ function buildService(overrides?: {
     assertOnDuty,
     notifyAdmins,
     createForCancelledBooking,
+    itemSave,
+    findActiveByIds,
   };
 }
 
@@ -306,6 +327,96 @@ describe('BookingService.cancel', () => {
       expect.objectContaining({ status: BookingStatus.CANCELLED }),
     );
     expect(result).toEqual({ message: 'Đã huỷ đơn đặt phòng' });
+  });
+});
+
+describe('BookingService.addService', () => {
+  const staff = { userId: 'staff-1', role: 'STAFF' };
+  const admin = { userId: 'admin-1', role: 'ADMIN' };
+  const water = { serviceId: 'svc-1', name: 'Nước suối', price: 20000 };
+  const dto = { items: [{ serviceId: 'svc-1', quantity: 2 }] };
+  // Hàm (không phải hằng) vì saveServiceItems() ghi thẳng vào booking.serviceItems —
+  // dùng chung 1 object thì test sau dính dịch vụ của test trước.
+  const checkedInBooking = () =>
+    ({
+      bookingId: 'booking-1',
+      status: BookingStatus.CHECKED_IN,
+      roomAmount: 500000,
+      lateCheckoutFee: 0,
+      discountAmount: 0,
+      paidAmount: 0,
+      serviceItems: [],
+    }) as unknown as Booking;
+
+  it('STAFF chưa vô ca -> 403, không đọc đơn', async () => {
+    const { service, assertOnDuty, bookingFindOne } = buildService({
+      shiftOnDuty: false,
+      booking: checkedInBooking(),
+    });
+
+    await expect(service.addService('booking-1', dto, staff)).rejects.toThrow(
+      ForbiddenException,
+    );
+    expect(assertOnDuty).toHaveBeenCalledWith('staff-1', 'thêm dịch vụ');
+    expect(bookingFindOne).not.toHaveBeenCalled();
+  });
+
+  it('đơn chưa nhận phòng -> 400, không lưu dịch vụ', async () => {
+    // Đơn mặc định của buildService() đang PENDING.
+    const { service, itemSave } = buildService({ activeServices: [water] });
+
+    await expect(service.addService('booking-1', dto, staff)).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(itemSave).not.toHaveBeenCalled();
+  });
+
+  it('dịch vụ không tồn tại / đã ngưng -> 400, không lưu dịch vụ', async () => {
+    const { service, itemSave } = buildService({
+      booking: checkedInBooking(),
+      activeServices: [],
+    });
+
+    await expect(service.addService('booking-1', dto, staff)).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(itemSave).not.toHaveBeenCalled();
+  });
+
+  it('hợp lệ -> lưu đúng đơn giá, cộng tiền dịch vụ (không tính VAT trên dịch vụ)', async () => {
+    const { service, itemSave, realtimeGateway } = buildService({
+      booking: checkedInBooking(),
+      activeServices: [water],
+    });
+
+    const res = await service.addService('booking-1', dto, staff);
+
+    // Báo nhân viên để báo cáo doanh thu cập nhật ngay phần dịch vụ.
+    expect(realtimeGateway.emitBookingServicesChanged).toHaveBeenCalledWith({
+      bookingId: 'booking-1',
+    });
+
+    expect(itemSave).toHaveBeenCalledTimes(1);
+    expect(itemSave).toHaveBeenCalledWith([
+      expect.objectContaining({ quantity: 2, unitPrice: 20000 }),
+    ]);
+    expect(res.serviceItems).toHaveLength(1);
+    expect(res.serviceAmount).toBe(40000);
+    // 500000 phòng + 40000 VAT 8% tiền phòng + 40000 dịch vụ.
+    expect(res.totalAmount).toBe(580000);
+  });
+
+  it('ADMIN không có ca -> vẫn thêm được (admin bỏ qua check ca)', async () => {
+    const { service, assertOnDuty } = buildService({
+      shiftOnDuty: false,
+      booking: checkedInBooking(),
+      activeServices: [water],
+    });
+
+    const res = await service.addService('booking-1', dto, admin);
+
+    expect(assertOnDuty).not.toHaveBeenCalled();
+    expect(res.serviceAmount).toBe(40000);
   });
 });
 
@@ -547,5 +658,175 @@ describe('BookingService.notifyStaffOfNewBooking (private) — báo đơn mới 
       callNotifyStaffOfNewBooking(service, 'user-1', booking),
     ).resolves.toBeUndefined();
     expect(notifyStaffNewBooking).toHaveBeenCalled();
+  });
+});
+
+describe('BookingService.cancel — báo lễ tân qua socket', () => {
+  it('huỷ đơn -> bắn booking:cancelled cho nhân viên', async () => {
+    const { service, realtimeGateway } = buildService();
+    await service.cancel(
+      'booking-1',
+      { userId: 'user-1', role: 'CUSTOMER' },
+      { reason: 'Đổi lịch' },
+    );
+    expect(realtimeGateway.emitBookingCancelled).toHaveBeenCalledWith(
+      expect.objectContaining({ bookingId: 'booking-1', guestName: 'Khách A' }),
+    );
+  });
+});
+
+describe('BookingService.checkIn — 2 lễ tân cùng xếp 1 phòng', () => {
+  function setup(
+    updateAffected: number,
+    roomStatus = RoomStatus.AVAILABLE,
+    bookingRoomId?: string,
+  ) {
+    const { service, bookingRepo, bookingSave, realtimeGateway } = buildService({
+      booking: {
+        bookingId: 'booking-1',
+        status: BookingStatus.CONFIRMED,
+        paymentMethod: PaymentMethod.CASH,
+        paymentStatus: PaymentStatus.UNPAID,
+        paidAmount: 0,
+        roomAmount: 500000,
+        lateCheckoutFee: 0,
+        discountAmount: 0,
+        serviceItems: [],
+        user: { userId: 'user-1' },
+        roomType: { roomTypeId: 'rt-1', name: 'Deluxe' },
+        room: bookingRoomId ? { roomId: bookingRoomId } : null,
+        guestInfo: { fullName: 'Khách A' },
+      } as unknown as Booking,
+    });
+    const roomUpdate = jest
+      .fn()
+      .mockResolvedValue({ affected: updateAffected });
+    // roomRepo/userService được buildService() truyền stub rỗng — gắn mock riêng cho checkIn.
+    const svc = service as unknown as Record<string, unknown>;
+    svc.roomRepo = {
+      findOne: jest.fn().mockResolvedValue({
+        roomId: 'room-1',
+        status: roomStatus,
+        roomType: { roomTypeId: 'rt-1' },
+      }),
+    };
+    svc.userService = {
+      findById: jest.fn().mockResolvedValue({ userId: 'staff-1' }),
+    };
+    (bookingRepo.manager.transaction as jest.Mock).mockImplementation(
+      (cb: (m: unknown) => unknown) =>
+        cb({
+          getRepository: (entity: unknown) =>
+            entity === Booking ? { save: bookingSave } : { update: roomUpdate },
+        }),
+    );
+    return { service, roomUpdate, bookingSave, realtimeGateway };
+  }
+  const staff = { userId: 'staff-1', role: 'STAFF' };
+
+  it('UPDATE có điều kiện trả 0 dòng (người khác vừa lấy phòng) -> ConflictException, không lưu đơn', async () => {
+    const { service, bookingSave, realtimeGateway } = setup(0);
+    await expect(
+      service.checkIn('booking-1', { roomId: 'room-1' }, staff),
+    ).rejects.toThrow(ConflictException);
+    expect(bookingSave).not.toHaveBeenCalled();
+    // Socket chỉ bắn sau commit -> rollback thì không ai nhận sự kiện sai.
+    expect(realtimeGateway.emitRoomStatusChanged).not.toHaveBeenCalled();
+  });
+
+  it('UPDATE thành công -> check-in bình thường', async () => {
+    const { service, roomUpdate, bookingSave } = setup(1);
+    await service.checkIn('booking-1', { roomId: 'room-1' }, staff);
+    expect(roomUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ roomId: 'room-1' }),
+      { status: RoomStatus.OCCUPIED },
+    );
+    expect(bookingSave).toHaveBeenCalledWith(
+      expect.objectContaining({ status: BookingStatus.CHECKED_IN }),
+    );
+  });
+
+  it('phòng RESERVED giữ cho đơn KHÁC -> không cho check-in', async () => {
+    const { service, roomUpdate } = setup(1, RoomStatus.RESERVED, 'room-OTHER');
+    await expect(
+      service.checkIn('booking-1', { roomId: 'room-1' }, staff),
+    ).rejects.toThrow(BadRequestException);
+    expect(roomUpdate).not.toHaveBeenCalled();
+  });
+
+  it('phòng RESERVED giữ cho CHÍNH đơn này (walk-in) -> cho check-in', async () => {
+    const { service, roomUpdate } = setup(1, RoomStatus.RESERVED, 'room-1');
+    await service.checkIn('booking-1', { roomId: 'room-1' }, staff);
+    expect(roomUpdate).toHaveBeenCalled();
+  });
+});
+
+describe('BookingService.getRoomMapSummary — thống kê sơ đồ phòng', () => {
+  it('đếm đã đặt/còn trống/chưa xếp theo loại phòng, trả danh sách đơn chưa xếp', async () => {
+    const { service } = buildService();
+    const svc = service as unknown as Record<string, unknown>;
+    svc.roomTypeService = {
+      findAllActive: jest.fn().mockResolvedValue([
+        { roomTypeId: 'rt-1', name: 'Deluxe' },
+        { roomTypeId: 'rt-2', name: 'Standard' },
+      ]),
+    };
+    // Tổng phòng (đã bỏ MAINTENANCE) và số đơn trùng ngày (gồm cả đơn đã/chưa gắn phòng).
+    svc.countRoomsByRoomType = jest.fn().mockResolvedValue(
+      new Map([
+        ['rt-1', 3],
+        ['rt-2', 2],
+      ]),
+    );
+    svc.countOverlappingBookingsByRoomType = jest
+      .fn()
+      .mockResolvedValue(new Map([['rt-1', 2], ['rt-2', 2]]));
+    const unassignedRow = {
+      bookingId: 'b-1',
+      guestInfo: { fullName: 'Khách A' },
+      roomType: { roomTypeId: 'rt-1', name: 'Deluxe' },
+      checkInDate: '2026-11-10',
+      checkOutDate: '2026-11-12',
+      status: BookingStatus.CONFIRMED,
+      paymentMethod: PaymentMethod.PAYOS,
+      paymentStatus: PaymentStatus.PAID,
+    };
+    const qb = {
+      leftJoin: jest.fn().mockReturnThis(),
+      andWhere: jest.fn().mockReturnThis(),
+      addSelect: jest.fn().mockReturnThis(),
+      orderBy: jest.fn().mockReturnThis(),
+      getMany: jest.fn().mockResolvedValue([unassignedRow]),
+    };
+    svc.overlappingBookingsQuery = jest.fn().mockReturnValue(qb);
+
+    const result = await service.getRoomMapSummary('2026-11-10', '2026-11-12');
+
+    expect(result.roomTypes).toEqual([
+      { roomTypeId: 'rt-1', name: 'Deluxe', total: 3, booked: 2, available: 1, unassigned: 1 },
+      { roomTypeId: 'rt-2', name: 'Standard', total: 2, booked: 2, available: 0, unassigned: 0 },
+    ]);
+    expect(result.unassignedBookings).toEqual([
+      expect.objectContaining({ bookingId: 'b-1', guestName: 'Khách A', roomTypeName: 'Deluxe' }),
+    ]);
+  });
+
+  it('không truyền ngày -> mặc định đêm hôm nay (checkOut = checkIn + 1 ngày)', async () => {
+    const { service } = buildService();
+    const svc = service as unknown as Record<string, unknown>;
+    svc.roomTypeService = { findAllActive: jest.fn().mockResolvedValue([]) };
+
+    const result = await service.getRoomMapSummary();
+
+    const next = new Date(`${result.checkIn}T00:00:00Z`);
+    next.setUTCDate(next.getUTCDate() + 1);
+    expect(result.checkOut).toBe(next.toISOString().slice(0, 10));
+  });
+
+  it('checkIn >= checkOut -> BadRequestException', async () => {
+    const { service } = buildService();
+    await expect(
+      service.getRoomMapSummary('2026-11-12', '2026-11-10'),
+    ).rejects.toThrow(BadRequestException);
   });
 });
