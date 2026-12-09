@@ -141,16 +141,32 @@ export const bookingApi = createApi({
       },
     }),
     // Xác nhận thủ công 1 booking đang PENDING (VD: đơn CASH sẽ không bao giờ tự chuyển
-    // CONFIRMED như đơn PayOS thanh toán thành công — lễ tân phải xác nhận tay).
+    // CONFIRMED như đơn PayOS thanh toán thành công — lễ tân phải xác nhận tay) và xếp
+    // luôn phòng cụ thể cho khách -> Sơ đồ phòng lọc theo ngày thấy phòng "Đã đặt".
     confirmBooking: builder.mutation({
-      query: (bookingId) => ({
+      query: ({ bookingId, roomId }) => ({
         url: `/bookings/${bookingId}/confirm`,
         method: "patch",
+        data: { roomId },
       }),
-      invalidatesTags: (result, error, bookingId) => [
+      invalidatesTags: (result, error, { bookingId }) => [
         { type: "Booking", id: bookingId },
         { type: "Booking", id: "STAFF_LIST" },
       ],
+      onQueryStarted: refreshRoomMap,
+    }),
+    // Xếp phòng cho đơn đã CONFIRMED mà chưa có phòng (VD đơn PayOS tự xác nhận khi thanh toán).
+    assignRoom: builder.mutation({
+      query: ({ bookingId, roomId }) => ({
+        url: `/bookings/${bookingId}/assign-room`,
+        method: "patch",
+        data: { roomId },
+      }),
+      invalidatesTags: (result, error, { bookingId }) => [
+        { type: "Booking", id: bookingId },
+        { type: "Booking", id: "STAFF_LIST" },
+      ],
+      onQueryStarted: refreshRoomMap,
     }),
     // Lễ tân check-in: gán phòng vật lý cụ thể (roomId) cho 1 booking đã CONFIRMED.
     checkIn: builder.mutation({
@@ -206,6 +222,7 @@ export const {
   useGetServicesQuery,
   useCancelBookingMutation,
   useConfirmBookingMutation,
+  useAssignRoomMutation,
   useCheckInMutation,
   useCheckOutMutation,
   useAddBookingServicesMutation,

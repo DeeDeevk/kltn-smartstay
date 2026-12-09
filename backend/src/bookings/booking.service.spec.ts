@@ -675,6 +675,42 @@ describe('BookingService.cancel — báo lễ tân qua socket', () => {
   });
 });
 
+describe('BookingService.cancel — nhả phòng', () => {
+  const base = {
+    bookingId: 'booking-1',
+    status: BookingStatus.CONFIRMED,
+    paymentStatus: PaymentStatus.UNPAID,
+    paidAmount: 0,
+    user: { userId: 'user-1' },
+    roomType: { name: 'Deluxe' },
+    guestInfo: { fullName: 'Khách A' },
+  };
+  const admin = { userId: 'admin-1', role: 'ADMIN' };
+
+  it('đơn online đã xếp phòng (phòng đang có khách khác ở) -> KHÔNG đổi trạng thái phòng', async () => {
+    const room = { roomId: 'room-1', status: RoomStatus.OCCUPIED };
+    const { service, itemSave } = buildService({
+      booking: { ...base, staff: null, room } as unknown as Booking,
+    });
+    await service.cancel('booking-1', admin, { reason: 'x' });
+    expect(room.status).toBe(RoomStatus.OCCUPIED);
+    expect(itemSave).not.toHaveBeenCalled();
+  });
+
+  it('đơn walk-in đang giữ phòng RESERVED -> nhả phòng về AVAILABLE', async () => {
+    const room = { roomId: 'room-1', status: RoomStatus.RESERVED };
+    const { service } = buildService({
+      booking: {
+        ...base,
+        staff: { userId: 'staff-1' },
+        room,
+      } as unknown as Booking,
+    });
+    await service.cancel('booking-1', admin, { reason: 'x' });
+    expect(room.status).toBe(RoomStatus.AVAILABLE);
+  });
+});
+
 describe('BookingService.checkIn — 2 lễ tân cùng xếp 1 phòng', () => {
   function setup(
     updateAffected: number,
@@ -713,6 +749,7 @@ describe('BookingService.checkIn — 2 lễ tân cùng xếp 1 phòng', () => {
     svc.userService = {
       findById: jest.fn().mockResolvedValue({ userId: 'staff-1' }),
     };
+    svc.countRoomOverlaps = jest.fn().mockResolvedValue(0);
     (bookingRepo.manager.transaction as jest.Mock).mockImplementation(
       (cb: (m: unknown) => unknown) =>
         cb({
@@ -758,6 +795,103 @@ describe('BookingService.checkIn — 2 lễ tân cùng xếp 1 phòng', () => {
     const { service, roomUpdate } = setup(1, RoomStatus.RESERVED, 'room-1');
     await service.checkIn('booking-1', { roomId: 'room-1' }, staff);
     expect(roomUpdate).toHaveBeenCalled();
+  });
+
+  it('phòng trống nhưng đã xếp cho đơn online khác cùng đêm -> ConflictException', async () => {
+    const { service, roomUpdate } = setup(1);
+    const svc = service as unknown as Record<string, jest.Mock>;
+    svc.countRoomOverlaps.mockResolvedValue(1);
+    await expect(
+      service.checkIn('booking-1', { roomId: 'room-1' }, staff),
+    ).rejects.toThrow(ConflictException);
+    expect(roomUpdate).not.toHaveBeenCalled();
+  });
+});
+
+describe('BookingService.confirm / assignRoom — xếp phòng cho đơn online', () => {
+  function setup(
+    booking: Partial<Booking>,
+    opts: { roomTypeId?: string; overlaps?: number } = {},
+  ) {
+    const { service, bookingSave, realtimeGateway } = buildService({
+      booking: {
+        bookingId: 'booking-1',
+        status: BookingStatus.PENDING,
+        checkInDate: '2026-12-11',
+        checkOutDate: '2026-12-12',
+        paidAmount: 0,
+        roomAmount: 500000,
+        lateCheckoutFee: 0,
+        discountAmount: 0,
+        serviceItems: [],
+        user: { userId: 'user-1' },
+        roomType: { roomTypeId: 'rt-1', name: 'Deluxe' },
+        room: null,
+        guestInfo: { fullName: 'Khách A' },
+        ...booking,
+      } as unknown as Booking,
+    });
+    const svc = service as unknown as Record<string, unknown>;
+    svc.roomRepo = {
+      findOne: jest.fn().mockResolvedValue({
+        roomId: 'room-1',
+        status: RoomStatus.AVAILABLE,
+        roomType: { roomTypeId: opts.roomTypeId ?? 'rt-1' },
+      }),
+    };
+    svc.redisClient = {
+      set: jest.fn().mockResolvedValue('OK'),
+      del: jest.fn().mockResolvedValue(1),
+    };
+    svc.countRoomOverlaps = jest.fn().mockResolvedValue(opts.overlaps ?? 0);
+    return { service, bookingSave, realtimeGateway };
+  }
+
+  it('xác nhận đơn PENDING -> CONFIRMED + gắn phòng, không đổi trạng thái phòng', async () => {
+    const { service, bookingSave, realtimeGateway } = setup({});
+    await service.confirm('booking-1', { roomId: 'room-1' });
+    const saved = bookingSave.mock.calls[0][0];
+    expect(saved.status).toBe(BookingStatus.CONFIRMED);
+    expect(saved.room?.roomId).toBe('room-1');
+    expect(saved.room?.status).toBe(RoomStatus.AVAILABLE);
+    const { emitRoomStatusChanged } = realtimeGateway as unknown as Record<
+      string,
+      jest.Mock
+    >;
+    expect(emitRoomStatusChanged).toHaveBeenCalled();
+  });
+
+  it('phòng đã có đơn khác cùng đêm -> ConflictException, không lưu', async () => {
+    const { service, bookingSave } = setup({}, { overlaps: 1 });
+    await expect(
+      service.confirm('booking-1', { roomId: 'room-1' }),
+    ).rejects.toThrow(ConflictException);
+    expect(bookingSave).not.toHaveBeenCalled();
+  });
+
+  it('phòng khác loại -> BadRequestException', async () => {
+    const { service, bookingSave } = setup({}, { roomTypeId: 'rt-OTHER' });
+    await expect(
+      service.confirm('booking-1', { roomId: 'room-1' }),
+    ).rejects.toThrow(BadRequestException);
+    expect(bookingSave).not.toHaveBeenCalled();
+  });
+
+  it('xếp phòng cho đơn PayOS đã CONFIRMED chưa có phòng -> gắn phòng', async () => {
+    const { service, bookingSave } = setup({ status: BookingStatus.CONFIRMED });
+    await service.assignRoom('booking-1', { roomId: 'room-1' });
+    expect(bookingSave.mock.calls[0][0].room?.roomId).toBe('room-1');
+  });
+
+  it('xếp phòng cho đơn đã có phòng -> BadRequestException', async () => {
+    const { service, bookingSave } = setup({
+      status: BookingStatus.CONFIRMED,
+      room: { roomId: 'room-9' } as never,
+    });
+    await expect(
+      service.assignRoom('booking-1', { roomId: 'room-1' }),
+    ).rejects.toThrow(BadRequestException);
+    expect(bookingSave).not.toHaveBeenCalled();
   });
 });
 

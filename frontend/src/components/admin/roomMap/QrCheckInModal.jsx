@@ -14,6 +14,7 @@ import BookingRoomSummary from '../../booking/BookingRoomSummary';
 import BookingGuestInfoCard from '../../booking/BookingGuestInfoCard';
 import BookingPriceSummary from '../../booking/BookingPriceSummary';
 import AvailableRoomPicker from '../../booking/AvailableRoomPicker';
+import AssignedRoomNotice from '../../booking/AssignedRoomNotice';
 import {
   useGetBookingByIdQuery,
   useConfirmBookingMutation,
@@ -121,16 +122,28 @@ export default function QrCheckInModal({ bookingId, onClose }) {
                     : 'Chỉ xác nhận tay nếu chắc chắn khách đã trả tiền.'}
                 </p>
               </div>
+              {/* Xác nhận phải kèm phòng cụ thể — xác nhận xong đơn đã có phòng, bước sau chỉ còn check-in. */}
+              <AvailableRoomPicker
+                roomTypeId={booking.roomType?.roomTypeId}
+                checkIn={booking.checkInDate}
+                checkOut={booking.checkOutDate}
+                selectedRoomId={selectedRoomId}
+                onSelect={setSelectedRoomId}
+              />
               <button
                 type="button"
                 onClick={() =>
                   run(
-                    () => confirmBooking(booking.bookingId),
-                    'Đã xác nhận đơn — chọn phòng trống để check-in',
+                    () =>
+                      confirmBooking({
+                        bookingId: booking.bookingId,
+                        roomId: selectedRoomId,
+                      }),
+                    'Đã xác nhận đơn và xếp phòng — xác nhận check-in để hoàn tất',
                     { keepOpen: true },
                   )
                 }
-                disabled={confirming}
+                disabled={confirming || !selectedRoomId}
                 className="flex items-center gap-2 rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-amber-600 disabled:opacity-60"
               >
                 {confirming ? (
@@ -173,11 +186,7 @@ export default function QrCheckInModal({ bookingId, onClose }) {
               </h4>
 
               {booking.room?.roomId ? (
-                <p className="mb-4 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-700">
-                  Đơn đã được gán phòng{' '}
-                  <span className="font-bold">{booking.room.roomNumber}</span> —
-                  xác nhận nhận phòng cho khách.
-                </p>
+                <AssignedRoomNotice room={booking.room} actionLabel="Xác nhận check-in" />
               ) : (
                 <AvailableRoomPicker
                   roomTypeId={booking.roomType?.roomTypeId}

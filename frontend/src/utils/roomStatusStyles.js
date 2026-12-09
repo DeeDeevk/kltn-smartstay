@@ -20,7 +20,7 @@ export const ROOM_STATUS_META = {
     muted: true,
   },
   RESERVED: {
-    label: 'Đã giữ chỗ',
+    label: 'Đã đặt',
     dot: 'bg-violet-500',
     badge: 'bg-violet-50 text-violet-600',
     ring: 'ring-violet-100',
@@ -61,7 +61,7 @@ export const ROOM_STATUS_META = {
 export function resolveRoomDisplayStatus(room, isRangeFilter) {
   if (
     isRangeFilter &&
-    (room.status === 'AVAILABLE' || room.status === 'OCCUPIED')
+    ['AVAILABLE', 'RESERVED', 'OCCUPIED'].includes(room.status)
   ) {
     return room.rangeStatus === 'BOOKED' ? 'BOOKED' : 'AVAILABLE';
   }

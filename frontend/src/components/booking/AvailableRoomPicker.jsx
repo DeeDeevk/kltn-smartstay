@@ -30,6 +30,9 @@ export default function AvailableRoomPicker({
   checkOut,
   selectedRoomId,
   onSelect,
+  // false = xếp phòng trước cho đơn ngày sau: phòng đang có khách/dọn dẹp hôm nay vẫn
+  // chọn được, miễn không bảo trì và trống trong khoảng ngày của đơn.
+  onlyVacantNow = true,
 }) {
   const { data: rooms = [], isFetching } = useGetRoomMapQuery(
     { roomTypeId, checkIn, checkOut },
@@ -37,7 +40,10 @@ export default function AvailableRoomPicker({
   );
 
   const availableRooms = rooms.filter(
-    (room) => room.status === 'AVAILABLE' && room.rangeStatus !== 'BOOKED',
+    (room) =>
+      (onlyVacantNow
+        ? room.status === 'AVAILABLE'
+        : room.status !== 'MAINTENANCE') && room.rangeStatus !== 'BOOKED',
   );
 
   if (isFetching && rooms.length === 0) {

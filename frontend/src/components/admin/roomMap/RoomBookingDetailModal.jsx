@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { Loader2, LogIn, LogOut, CheckCircle2, PlusCircle } from 'lucide-react';
+import { Loader2, LogIn, LogOut, CheckCircle2, PlusCircle, DoorOpen } from 'lucide-react';
 import Modal from '../../common/Modal';
 import StatusPill from '../../booking/StatusPill';
 import BookingServiceItemsTable from '../../booking/BookingServiceItemsTable';
@@ -17,6 +17,7 @@ import getBookingCode from '../../../utils/bookingCode';
 import {
   useCheckInMutation,
   useConfirmBookingMutation,
+  useAssignRoomMutation,
   useGetBookingByIdQuery,
 } from '../../../services/booking';
 
@@ -30,8 +31,9 @@ export default function RoomBookingDetailModal({
 }) {
   const navigate = useNavigate();
   const [confirmBooking, { isLoading: confirming }] = useConfirmBookingMutation();
+  const [assignRoom, { isLoading: assigning }] = useAssignRoomMutation();
   const [checkIn, { isLoading: checkingIn }] = useCheckInMutation();
-  const busy = confirming || checkingIn;
+  const busy = confirming || assigning || checkingIn;
   const [addingService, setAddingService] = useState(false);
   const isStaying = booking?.status === 'CHECKED_IN';
   // Danh sách đơn của phòng không kèm serviceItems -> lấy chi tiết riêng, chỉ khi đang ở.
@@ -122,12 +124,28 @@ export default function RoomBookingDetailModal({
             busy={busy}
             onClick={() =>
               run(
-                () => confirmBooking(booking.bookingId),
-                'Đã xác nhận đơn — có thể làm thủ tục nhận phòng',
+                () => confirmBooking({ bookingId: booking.bookingId, roomId }),
+                'Đã xác nhận đơn và xếp vào phòng này',
               )
             }
           >
-            Xác nhận đơn
+            Xác nhận & xếp vào phòng này
+          </ActionButton>
+        )}
+
+        {booking.status === 'CONFIRMED' && !booking.room?.roomId && (
+          <ActionButton
+            icon={DoorOpen}
+            tone="blue"
+            busy={busy}
+            onClick={() =>
+              run(
+                () => assignRoom({ bookingId: booking.bookingId, roomId }),
+                'Đã xếp đơn vào phòng này',
+              )
+            }
+          >
+            Xếp vào phòng này
           </ActionButton>
         )}
 

@@ -23,6 +23,7 @@ import { CreateWalkInBookingDto } from './dto/create-walk-in-booking.dto';
 import { QueryBookingDto } from './dto/query-booking.dto';
 import { QueryMyBookingDto } from './dto/query-my-booking.dto';
 import { CheckInDto } from './dto/check-in.dto';
+import { AssignRoomDto } from './dto/assign-room.dto';
 import { CheckOutDto, CheckoutServiceItemDto } from './dto/check-out.dto';
 import { AddServiceDto } from './dto/add-service.dto';
 import { CancelBookingDto } from './dto/cancel-booking.dto';
@@ -288,20 +289,11 @@ export class BookingService {
     const stayDates = this.getStayDates(dto.checkIn, dto.checkOut);
     const lockKeys = await this.acquireLocks(`room:${dto.roomId}`, stayDates);
     try {
-      const overlapping = await this.bookingRepo
-        .createQueryBuilder('booking')
-        .innerJoin('booking.room', 'bookedRoom')
-        .where('bookedRoom.roomId = :roomId', { roomId: dto.roomId })
-        .andWhere('booking.status IN (:...statuses)', {
-          statuses: [
-            BookingStatus.PENDING,
-            BookingStatus.CONFIRMED,
-            BookingStatus.CHECKED_IN,
-          ],
-        })
-        .andWhere('booking.checkInDate < :checkOut', { checkOut: dto.checkOut })
-        .andWhere('booking.checkOutDate > :checkIn', { checkIn: dto.checkIn })
-        .getCount();
+      const overlapping = await this.countRoomOverlaps(
+        dto.roomId,
+        dto.checkIn,
+        dto.checkOut,
+      );
       if (overlapping > 0) {
         throw new ConflictException(
           'Phòng đã có lịch đặt giao với khoảng ngày này',
@@ -731,13 +723,13 @@ export class BookingService {
     return booking.payosOrderCode;
   }
 
-  async confirm(bookingId: string) {
+  // Lễ tân xác nhận đơn online và xếp luôn 1 phòng cụ thể cho khách.
+  async confirm(bookingId: string, dto: AssignRoomDto) {
     const booking = await this.findByIdRaw(bookingId);
     if (booking.status !== BookingStatus.PENDING) {
       throw new BadRequestException('Đơn không ở trạng thái chờ xác nhận');
     }
-    booking.status = BookingStatus.CONFIRMED;
-    await this.bookingRepo.save(booking);
+    await this.saveAssignedRoom(booking, dto.roomId, BookingStatus.CONFIRMED);
     this.realtimeGateway.emitBookingUpdatedForCustomer(booking.user.userId, {
       bookingId: booking.bookingId,
       status: booking.status,
@@ -752,6 +744,72 @@ export class BookingService {
       },
     );
     return this.toDetailResponse(booking);
+  }
+
+  // Xếp phòng cho đơn đã CONFIRMED nhưng chưa có phòng — chủ yếu đơn PayOS (tự xác nhận
+  // khi thanh toán, không qua bước lễ tân xác nhận) hoặc đơn xác nhận trước khi có tính năng này.
+  async assignRoom(bookingId: string, dto: AssignRoomDto) {
+    const booking = await this.findByIdRaw(bookingId);
+    if (booking.status !== BookingStatus.CONFIRMED) {
+      throw new BadRequestException(
+        'Chỉ xếp phòng cho đơn đã xác nhận và chưa nhận phòng',
+      );
+    }
+    // Không cho đổi phòng ở đây: đơn walk-in đang giữ phòng RESERVED, đổi đi sẽ kẹt phòng cũ.
+    if (booking.room) {
+      throw new BadRequestException('Đơn đã được xếp phòng');
+    }
+    await this.saveAssignedRoom(booking, dto.roomId, BookingStatus.CONFIRMED);
+    return this.toDetailResponse(booking);
+  }
+
+  // Gắn phòng vào đơn để Sơ đồ phòng (lọc theo ngày) thấy phòng "Đã đặt" đúng các đêm
+  // của đơn. KHÔNG đổi trạng thái thật của phòng: đơn có thể đặt trước nhiều ngày, đổi
+  // sang RESERVED sẽ khoá phòng cả những đêm nó còn trống.
+  private async saveAssignedRoom(
+    booking: Booking,
+    roomId: string,
+    status: BookingStatus,
+  ) {
+    const room = await this.roomRepo.findOne({ where: { roomId } });
+    if (!room) {
+      throw new NotFoundException('Không tìm thấy phòng');
+    }
+    if (room.roomType.roomTypeId !== booking.roomType.roomTypeId) {
+      throw new BadRequestException('Phòng không thuộc loại phòng của đơn đặt');
+    }
+    if (room.status === RoomStatus.MAINTENANCE) {
+      throw new BadRequestException('Phòng đang bảo trì');
+    }
+
+    // Cùng khoá với createWalkIn() để 2 lễ tân không gán trùng 1 phòng cùng lúc.
+    const lockKeys = await this.acquireLocks(
+      `room:${roomId}`,
+      this.getStayDates(booking.checkInDate, booking.checkOutDate),
+    );
+    try {
+      const overlapping = await this.countRoomOverlaps(
+        roomId,
+        booking.checkInDate,
+        booking.checkOutDate,
+        booking.bookingId,
+      );
+      if (overlapping > 0) {
+        throw new ConflictException(
+          'Phòng đã có lịch đặt giao với khoảng ngày này',
+        );
+      }
+      booking.room = room;
+      booking.status = status;
+      await this.bookingRepo.save(booking);
+    } finally {
+      await this.releaseLocks(lockKeys);
+    }
+    // Trạng thái phòng không đổi, nhưng sơ đồ phòng của lễ tân khác cần tải lại nhãn "Đã đặt".
+    this.realtimeGateway.emitRoomStatusChanged({
+      roomId: room.roomId,
+      status: room.status,
+    });
   }
 
   // staffUserId: lễ tân đang thực hiện check-in — thời điểm này khách được phục
@@ -794,6 +852,18 @@ export class BookingService {
         : [RoomStatus.AVAILABLE];
     if (!allowedStatuses.includes(room.status)) {
       throw new BadRequestException('Phòng không sẵn sàng');
+    }
+    // Phòng trống lúc này vẫn có thể đã được xếp cho đơn online khác cùng đêm.
+    const overlapping = await this.countRoomOverlaps(
+      room.roomId,
+      booking.checkInDate,
+      booking.checkOutDate,
+      booking.bookingId,
+    );
+    if (overlapping > 0) {
+      throw new ConflictException(
+        'Phòng đã được xếp cho đơn khác trong khoảng ngày này',
+      );
     }
 
     const staff = await this.userService.findById(staffUserId);
@@ -1027,7 +1097,9 @@ export class BookingService {
 
       await bookingRepo.save(booking);
 
-      if (booking.room) {
+      // Chỉ walk-in (có staff từ lúc tạo) mới đổi phòng sang RESERVED. Đơn online đã
+      // xếp phòng không đụng trạng thái phòng — nhả ra sẽ làm hỏng phòng của khách khác.
+      if (booking.staff && booking.room?.status === RoomStatus.RESERVED) {
         booking.room.status = RoomStatus.AVAILABLE;
         await roomRepo.save(booking.room);
       }
@@ -1430,6 +1502,24 @@ export class BookingService {
       })
       .andWhere('booking.checkInDate < :checkOut', { checkOut })
       .andWhere('booking.checkOutDate > :checkIn', { checkIn });
+  }
+
+  // Số đơn đang giữ chỗ đã gắn đúng phòng này và có đêm giao với [checkIn, checkOut).
+  private countRoomOverlaps(
+    roomId: string,
+    checkIn: string,
+    checkOut: string,
+    excludeBookingId?: string,
+  ): Promise<number> {
+    const qb = this.overlappingBookingsQuery(checkIn, checkOut)
+      .innerJoin('booking.room', 'bookedRoom')
+      .andWhere('bookedRoom.roomId = :roomId', { roomId });
+    if (excludeBookingId) {
+      qb.andWhere('booking.bookingId != :excludeBookingId', {
+        excludeBookingId,
+      });
+    }
+    return qb.getCount();
   }
 
   private async countOverlappingBookings(
