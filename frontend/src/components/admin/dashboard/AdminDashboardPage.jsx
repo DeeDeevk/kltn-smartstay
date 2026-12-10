@@ -33,7 +33,7 @@ const BOOKING_STATUS_META = {
 const ROOM_STATUS_META = {
   AVAILABLE: { label: 'Trống', dot: 'bg-emerald-500' },
   OCCUPIED: { label: 'Đang ở', dot: 'bg-blue-500' },
-  RESERVED: { label: 'Đã giữ chỗ', dot: 'bg-violet-500' },
+  RESERVED: { label: 'Đã đặt', dot: 'bg-violet-500' },
   CLEANING: { label: 'Đang dọn dẹp', dot: 'bg-amber-400' },
   MAINTENANCE: { label: 'Bảo trì', dot: 'bg-red-500' },
 };

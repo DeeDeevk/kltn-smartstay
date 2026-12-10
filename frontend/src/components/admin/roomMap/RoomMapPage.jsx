@@ -57,6 +57,12 @@ function formatShiftTime(dateTimeString) {
 }
 
 const EMPTY_DRAFT = { checkIn: '', checkOut: '', roomType: '' };
+// Ô ngày điền sẵn đêm hôm nay (hôm nay -> ngày mai); tính lúc mở trang để không bị cũ.
+const defaultDraft = () => ({
+  ...EMPTY_DRAFT,
+  checkIn: todayKey(),
+  checkOut: toDateKey(addDays(new Date(), 1)),
+});
 // Chú giải mặc định theo trạng thái phòng thật; khi lọc theo khoảng ngày thì thay
 // RESERVED/OCCUPIED bằng "BOOKED" ảo (phòng có lịch đè trong khoảng đó).
 const LEGEND_STATUSES = [
@@ -83,7 +89,7 @@ export default function RoomMapPage() {
   // Admin. "Thông tin ca" / "Vô ca" / "Kết ca" là thao tác trực quầy của chính
   // người đang đăng nhập nên cả Admin lẫn nhân viên đều thấy.
   const isAdmin = user?.role === 'ADMIN';
-  const [draft, setDraft] = useState(EMPTY_DRAFT);
+  const [draft, setDraft] = useState(defaultDraft);
   const [applied, setApplied] = useState(EMPTY_DRAFT);
   const [selectedFloor, setSelectedFloor] = useState('all');
   const [shiftInfoOpen, setShiftInfoOpen] = useState(false);
@@ -214,7 +220,7 @@ export default function RoomMapPage() {
   };
 
   const resetFilter = () => {
-    setDraft(EMPTY_DRAFT);
+    setDraft(defaultDraft());
     setApplied(EMPTY_DRAFT);
   };
 

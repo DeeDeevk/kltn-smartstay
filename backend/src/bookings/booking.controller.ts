@@ -16,6 +16,7 @@ import { CreateWalkInBookingDto } from './dto/create-walk-in-booking.dto';
 import { QueryBookingDto } from './dto/query-booking.dto';
 import { QueryMyBookingDto } from './dto/query-my-booking.dto';
 import { CheckInDto } from './dto/check-in.dto';
+import { AssignRoomDto } from './dto/assign-room.dto';
 import { CheckOutDto } from './dto/check-out.dto';
 import { AddServiceDto } from './dto/add-service.dto';
 import { CancelBookingDto } from './dto/cancel-booking.dto';
@@ -87,8 +88,16 @@ export class BookingController {
   @Patch(':id/confirm')
   @UseGuards(RolesGuard)
   @Roles(UserRole.STAFF, UserRole.ADMIN)
-  confirm(@Param('id') id: string) {
-    return this.bookingService.confirm(id);
+  confirm(@Param('id') id: string, @Body() dto: AssignRoomDto) {
+    return this.bookingService.confirm(id, dto);
+  }
+
+  // Xếp phòng cho đơn đã xác nhận nhưng chưa có phòng (VD đơn PayOS tự xác nhận khi thanh toán).
+  @Patch(':id/assign-room')
+  @UseGuards(RolesGuard)
+  @Roles(UserRole.STAFF, UserRole.ADMIN)
+  assignRoom(@Param('id') id: string, @Body() dto: AssignRoomDto) {
+    return this.bookingService.assignRoom(id, dto);
   }
 
   @Post(':id/check-in')
