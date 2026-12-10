@@ -16,6 +16,7 @@ import { useAuth } from '../../../context/AuthContext';
 import ImageLightbox from '../../common/ImageLightbox';
 import StatusPill from '../../booking/StatusPill';
 import AvailableRoomPicker from '../../booking/AvailableRoomPicker';
+import AssignedRoomNotice from '../../booking/AssignedRoomNotice';
 import {
   BOOKING_STATUS_STYLES,
   PAYMENT_STATUS_STYLES,
@@ -27,6 +28,7 @@ import formatDate from '../../../utils/formatDate';
 import getBookingCode from '../../../utils/bookingCode';
 import {
   useConfirmBookingMutation,
+  useAssignRoomMutation,
   useCancelBookingMutation,
   useCheckInMutation,
   useGetBookingByIdQuery,
@@ -46,6 +48,7 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
   // Nhân viên đang đăng nhập — in vào mục "Nhân viên lập" khi in lại hoá đơn.
   const { user } = useAuth();
   const [confirmBooking, { isLoading: confirming }] = useConfirmBookingMutation();
+  const [assignRoom, { isLoading: assigning }] = useAssignRoomMutation();
   const [cancelBooking, { isLoading: cancelling }] = useCancelBookingMutation();
   const [checkIn, { isLoading: checkingIn }] = useCheckInMutation();
   const [cancelMode, setCancelMode] = useState(false);
@@ -79,6 +82,9 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
   // sang Sơ đồ phòng: đơn đặt online luôn chưa gán phòng (khách chỉ chọn LOẠI phòng),
   // nên nếu chỉ navigate thì nhân viên rơi vào sơ đồ trống trơn và phải tự mò phòng.
   const [checkInMode, setCheckInMode] = useState(false);
+  // Chọn phòng để xếp trước cho khách: lúc "Xác nhận đơn" (PENDING) hoặc nút "Xếp phòng"
+  // (đơn CONFIRMED chưa có phòng, VD đơn PayOS tự xác nhận khi thanh toán).
+  const [assignMode, setAssignMode] = useState(false);
   const [selectedRoomId, setSelectedRoomId] = useState(null);
 
   // Modal này luôn được mount (trang cha chỉ đổi prop `booking`), nên state không tự
@@ -86,6 +92,7 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
   // thấy nguyên ô lý do huỷ hoặc danh sách phòng của lần trước. Reset theo bookingId.
   useEffect(() => {
     setCheckInMode(false);
+    setAssignMode(false);
     setSelectedRoomId(null);
     setCancelMode(false);
     setReason('');
@@ -94,7 +101,8 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
 
   if (!booking) return null;
 
-  const busy = confirming || cancelling || checkingIn;
+  const busy = confirming || assigning || cancelling || checkingIn;
+  const canAssignRoom = booking.status === 'CONFIRMED' && !booking.room?.roomId;
   const canCancel =
     booking.status === 'PENDING' || booking.status === 'CONFIRMED';
   // Chỉ in lại hoá đơn cho đơn đã trả phòng (số tiền đã chốt). Đơn đang lưu trú in ở
@@ -107,13 +115,23 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
     onClose();
   };
 
-  const handleConfirm = async () => {
+  // Dùng chung cho "Xác nhận đơn" (PENDING) và "Xếp phòng" (CONFIRMED chưa có phòng).
+  const handleAssign = async () => {
+    const isConfirm = booking.status === 'PENDING';
+    const action = isConfirm ? confirmBooking : assignRoom;
     try {
-      await confirmBooking(booking.bookingId).unwrap();
-      done('Đã xác nhận đơn đặt phòng');
+      await action({ bookingId: booking.bookingId, roomId: selectedRoomId }).unwrap();
+      done(isConfirm ? 'Đã xác nhận đơn và xếp phòng' : 'Đã xếp phòng cho khách');
     } catch (err) {
-      toast.error(err?.data?.message || 'Không thể xác nhận đơn');
+      toast.error(err?.data?.message || 'Không thể xếp phòng');
     }
+  };
+
+  const openAssign = () => {
+    setCancelMode(false);
+    setCheckInMode(false);
+    setSelectedRoomId(null);
+    setAssignMode(true);
   };
 
   // Đơn đã được gán phòng sẵn thì bỏ qua bước chọn, nhận phòng luôn.
@@ -287,11 +305,7 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
             <DoorOpen size={14} /> Chọn phòng cho khách
           </h4>
           {booking.room?.roomId ? (
-            <p className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-700">
-              Đơn đã được gán phòng{' '}
-              <span className="font-bold">{booking.room.roomNumber}</span> — bấm
-              "Xác nhận nhận phòng" để hoàn tất.
-            </p>
+            <AssignedRoomNotice room={booking.room} actionLabel="Xác nhận nhận phòng" />
           ) : (
             <AvailableRoomPicker
               roomTypeId={booking.roomType?.roomTypeId}
@@ -301,6 +315,23 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
               onSelect={setSelectedRoomId}
             />
           )}
+        </div>
+      )}
+
+      {assignMode && (
+        <div className="mt-5 rounded-xl border border-gray-200 p-4">
+          <h4 className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">
+            <DoorOpen size={14} /> Xếp phòng cho khách ({formatDate(booking.checkInDate)} →{' '}
+            {formatDate(booking.checkOutDate)})
+          </h4>
+          <AvailableRoomPicker
+            roomTypeId={booking.roomType?.roomTypeId}
+            checkIn={booking.checkInDate}
+            checkOut={booking.checkOutDate}
+            selectedRoomId={selectedRoomId}
+            onSelect={setSelectedRoomId}
+            onlyVacantNow={false}
+          />
         </div>
       )}
 
@@ -351,10 +382,22 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
                 return;
               }
               setCancelMode(false);
+              setAssignMode(false);
               setCheckInMode(true);
             }}
           >
             {checkInMode ? 'Xác nhận nhận phòng' : 'Nhận phòng'}
+          </Action>
+        )}
+        {canAssignRoom && (
+          <Action
+            icon={DoorOpen}
+            tone="bg-blue-600 hover:bg-blue-700"
+            busy={assigning}
+            disabled={busy || (assignMode && !selectedRoomId)}
+            onClick={assignMode ? handleAssign : openAssign}
+          >
+            {assignMode ? 'Lưu xếp phòng' : 'Xếp phòng'}
           </Action>
         )}
         {booking.status === 'CHECKED_IN' && booking.room?.roomId && (
@@ -375,9 +418,10 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
             icon={CheckCircle2}
             tone="bg-blue-600 hover:bg-blue-700"
             busy={confirming}
-            onClick={handleConfirm}
+            disabled={busy || (assignMode && !selectedRoomId)}
+            onClick={assignMode ? handleAssign : openAssign}
           >
-            Xác nhận đơn
+            {assignMode ? 'Xác nhận & xếp phòng' : 'Xác nhận đơn'}
           </Action>
         )}
         {canCancel &&
@@ -396,6 +440,7 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
               disabled={busy}
               onClick={() => {
                 setCheckInMode(false);
+                setAssignMode(false);
                 setCancelMode(true);
               }}
               className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:opacity-60"

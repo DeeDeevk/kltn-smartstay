@@ -321,7 +321,8 @@ Body: `{ "reason": "Đổi lịch trình" }`. Chủ đơn hoặc `STAFF`/`ADMIN`
 - `GET /bookings?status=&statuses=&roomId=&assignableRoomId=&search=&checkIn=&checkOut=&page=&limit=` — danh sách toàn khách sạn.
 - `POST /bookings/walk-in` — lễ tân đặt hộ khách vãng lai cho 1 phòng vật lý cụ thể, tạo thẳng ở trạng thái `CONFIRMED` đã gán phòng (body có `roomId` thay vì `roomTypeId`).
 - `GET /bookings/:id/checkout-preview` — xem trước hoá đơn trả phòng (phụ thu trễ giờ + dịch vụ).
-- `PATCH /bookings/:id/confirm` — xác nhận đơn (`PENDING` → `CONFIRMED`).
+- `PATCH /bookings/:id/confirm` — body `{ roomId }`: xác nhận đơn (`PENDING` → `CONFIRMED`) và xếp phòng cụ thể (không đổi trạng thái thật của phòng).
+- `PATCH /bookings/:id/assign-room` — body `{ roomId }`: xếp phòng cho đơn `CONFIRMED` chưa có phòng (VD đơn PayOS).
 - `POST /bookings/:id/check-in` — body `{ "roomId": "..." }`, gán phòng vật lý + đổi trạng thái.
 - `POST /bookings/:id/check-out` — body tuỳ chọn `{ extraServices?, paymentMethod?, markPaid? }`. Mỗi phần tử `extraServices` là `{ serviceId, quantity }`, `quantity` 1–100.
 - `POST /bookings/:id/services` — lễ tân ghi dịch vụ / minibar khách dùng trong lúc ở. `STAFF` phải đang trong ca (`ADMIN` không cần). Body `{ "items": [{ "serviceId": "<uuid>", "quantity": 2 }] }` — ít nhất 1 phần tử, `quantity` 1–100; đơn giá chốt theo giá dịch vụ tại thời điểm ghi. Response: `Booking` (shape mục 5.6) đã có `serviceItems` mới và tiền tính lại. Lỗi: `400` khi đơn không ở `CHECKED_IN`, dịch vụ không tồn tại/đã ngưng hoặc body sai; `403` khi nhân viên ngoài ca; `404` khi không tìm thấy đơn.
