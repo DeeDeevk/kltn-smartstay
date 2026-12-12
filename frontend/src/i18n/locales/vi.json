@@ -296,7 +296,7 @@
   },
   "checkout": {
     "paymentCash": "Thanh toán khi nhận phòng",
-    "paymentOnline": "Thanh toán online (PayOS)",
+    "paymentOnline": "Thanh toán online",
     "success": {
       "title": "Đặt phòng thành công!",
       "thankYou": "Cảm ơn bạn đã đặt phòng tại Vika Hotel. Mã đặt phòng của bạn là",
