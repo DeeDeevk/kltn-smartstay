@@ -296,7 +296,7 @@
   },
   "checkout": {
     "paymentCash": "Pay at check-in",
-    "paymentOnline": "Pay online (PayOS)",
+    "paymentOnline": "Pay online",
     "success": {
       "title": "Booking successful!",
       "thankYou": "Thank you for booking with Vika Hotel. Your booking code is",
