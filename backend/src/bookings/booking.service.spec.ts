@@ -17,6 +17,7 @@ import { NotificationService } from '../notifications/notification.service';
 import { RefundRequestService } from '../refund-requests/refund-request.service';
 import { UserService } from '../users/user.service';
 import { ServiceService } from '../services/service.service';
+import { todayInHotelTz } from '../common/utils/date.util';
 
 // Chỉ test markPaidByOrderCode(), findById(), cancel() và addService() — các hàm có đổi
 // hành vi trong KAN-117/KAN-121/kiểm tra ca làm. Các dependency khác của BookingService
@@ -712,15 +713,23 @@ describe('BookingService.cancel — nhả phòng', () => {
 });
 
 describe('BookingService.checkIn — 2 lễ tân cùng xếp 1 phòng', () => {
+  const today = todayInHotelTz();
+  const dayOffset = (n: number) => {
+    const d = new Date(`${today}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  };
   function setup(
     updateAffected: number,
     roomStatus = RoomStatus.AVAILABLE,
     bookingRoomId?: string,
+    dates = { checkInDate: today, checkOutDate: dayOffset(1) },
   ) {
     const { service, bookingRepo, bookingSave, realtimeGateway } = buildService({
       booking: {
         bookingId: 'booking-1',
         status: BookingStatus.CONFIRMED,
+        ...dates,
         paymentMethod: PaymentMethod.CASH,
         paymentStatus: PaymentStatus.UNPAID,
         paidAmount: 0,
@@ -804,6 +813,37 @@ describe('BookingService.checkIn — 2 lễ tân cùng xếp 1 phòng', () => {
     await expect(
       service.checkIn('booking-1', { roomId: 'room-1' }, staff),
     ).rejects.toThrow(ConflictException);
+    expect(roomUpdate).not.toHaveBeenCalled();
+  });
+
+  it('chưa đến ngày nhận phòng -> không cho check-in', async () => {
+    const { service, roomUpdate } = setup(1, undefined, undefined, {
+      checkInDate: dayOffset(1),
+      checkOutDate: dayOffset(2),
+    });
+    await expect(
+      service.checkIn('booking-1', { roomId: 'room-1' }, staff),
+    ).rejects.toThrow(BadRequestException);
+    expect(roomUpdate).not.toHaveBeenCalled();
+  });
+
+  it('đến trễ nhưng còn trước ngày trả phòng -> vẫn cho check-in', async () => {
+    const { service, roomUpdate } = setup(1, undefined, undefined, {
+      checkInDate: dayOffset(-1),
+      checkOutDate: dayOffset(1),
+    });
+    await service.checkIn('booking-1', { roomId: 'room-1' }, staff);
+    expect(roomUpdate).toHaveBeenCalled();
+  });
+
+  it('đã tới ngày trả phòng -> không cho check-in', async () => {
+    const { service, roomUpdate } = setup(1, undefined, undefined, {
+      checkInDate: dayOffset(-2),
+      checkOutDate: today,
+    });
+    await expect(
+      service.checkIn('booking-1', { roomId: 'room-1' }, staff),
+    ).rejects.toThrow(BadRequestException);
     expect(roomUpdate).not.toHaveBeenCalled();
   });
 });

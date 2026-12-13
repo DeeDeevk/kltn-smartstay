@@ -824,6 +824,19 @@ export class BookingService {
         'Đơn phải ở trạng thái đã xác nhận trước khi check-in',
       );
     }
+    // Không nhận khách trước ngày nhận phòng; đến trễ vẫn nhận (tính đủ số đêm đã đặt)
+    // nhưng từ ngày trả phòng trở đi thì đơn coi như khách không đến.
+    const today = todayInHotelTz();
+    if (today < booking.checkInDate) {
+      throw new BadRequestException(
+        `Chưa đến ngày nhận phòng (${booking.checkInDate}), chưa thể check-in`,
+      );
+    }
+    if (today >= booking.checkOutDate) {
+      throw new BadRequestException(
+        `Đơn đã quá ngày trả phòng (${booking.checkOutDate}), không thể check-in`,
+      );
+    }
     // Đơn PAYOS phải thanh toán online xong (webhook/sync xác nhận PAID) mới cho
     // check-in — khác đơn CASH được lễ tân thu tiền mặt trực tiếp lúc check-in.
     if (

@@ -20,6 +20,7 @@ import {
   useConfirmBookingMutation,
   useCheckInMutation,
 } from '../../../services/booking';
+import { isWithinCheckInWindow } from '../../../utils/checkInWindow';
 
 // Quét QR ở Sơ đồ phòng -> modal này: xem thông tin đơn + tiền + trạng thái thanh toán,
 // rồi chọn phòng trống và check-in (hoặc xác nhận đơn / check-out) — thay cho trang
@@ -210,7 +211,9 @@ export default function QrCheckInModal({ bookingId, onClose }) {
                   )
                 }
                 disabled={
-                  (!booking.room?.roomId && !selectedRoomId) || checkingIn
+                  (!booking.room?.roomId && !selectedRoomId) ||
+                  checkingIn ||
+                  !isWithinCheckInWindow(booking)
                 }
                 className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
