@@ -25,6 +25,7 @@ import {
 } from '../../../utils/bookingStatusStyles';
 import formatCurrency from '../../../utils/formatCurrency';
 import formatDate from '../../../utils/formatDate';
+import { isWithinCheckInWindow } from '../../../utils/checkInWindow';
 import getBookingCode from '../../../utils/bookingCode';
 import {
   useConfirmBookingMutation,
@@ -374,7 +375,9 @@ export default function BookingAdminDetailModal({ booking: bookingProp, onClose,
             tone="bg-emerald-600 hover:bg-emerald-700"
             busy={checkingIn}
             disabled={
-              busy || (checkInMode && !booking.room?.roomId && !selectedRoomId)
+              busy ||
+              !isWithinCheckInWindow(booking) ||
+              (checkInMode && !booking.room?.roomId && !selectedRoomId)
             }
             onClick={() => {
               if (checkInMode) {
