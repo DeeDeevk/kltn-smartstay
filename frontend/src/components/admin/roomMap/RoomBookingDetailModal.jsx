@@ -13,6 +13,7 @@ import {
   PAYMENT_STATUS_LABELS,
 } from '../../../utils/bookingStatusStyles';
 import formatDate from '../../../utils/formatDate';
+import { isWithinCheckInWindow } from '../../../utils/checkInWindow';
 import getBookingCode from '../../../utils/bookingCode';
 import {
   useCheckInMutation,
@@ -154,6 +155,7 @@ export default function RoomBookingDetailModal({
             icon={LogIn}
             tone="green"
             busy={busy}
+            disabled={!isWithinCheckInWindow(booking)}
             onClick={() =>
               run(
                 () =>
@@ -212,11 +214,11 @@ const TONE_CLASSES = {
   amber: 'bg-amber-500 hover:bg-amber-600',
 };
 
-function ActionButton({ icon: Icon, tone, busy, onClick, children }) {
+function ActionButton({ icon: Icon, tone, busy, disabled, onClick, children }) {
   return (
     <button
       type="button"
-      disabled={busy}
+      disabled={busy || disabled}
       onClick={onClick}
       className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-colors disabled:opacity-60 ${TONE_CLASSES[tone]}`}
     >
